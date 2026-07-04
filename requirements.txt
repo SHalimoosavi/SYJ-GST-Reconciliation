@@ -1,0 +1,26 @@
+# ============================================================
+# SYJ GST Invoice Reconciliation Tool
+# Version : 1.0.0
+# License : MIT
+#
+# Cross-platform:
+# Android (Termux)
+# Windows
+# Linux
+# macOS
+# ============================================================
+
+# Professional CLI
+typer>=0.16.0
+
+# Excel Read / Write
+openpyxl>=3.1.5
+
+# Flexible Date Parsing
+python-dateutil>=2.9.0
+
+# Future Configuration Support
+python-dotenv>=1.1.0
+
+# Beautiful Terminal Output
+rich>=14.0.0

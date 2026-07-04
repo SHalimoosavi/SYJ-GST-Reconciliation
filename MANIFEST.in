@@ -1,0 +1,25 @@
+include LICENSE
+include README.md
+include requirements.txt
+include pyproject.toml
+include setup.cfg
+
+recursive-include docs *.md
+recursive-include samples *.xlsx
+
+recursive-include benchmarks *.py
+recursive-include benchmarks *.csv
+recursive-include benchmarks *.json
+
+recursive-include config *.py
+recursive-include core *.py
+recursive-include models *.py
+recursive-include utils *.py
+
+recursive-exclude tests *
+recursive-exclude __pycache__ *
+recursive-exclude *.pyc *
+recursive-exclude *.pyo *
+recursive-exclude .pytest_cache *
+recursive-exclude htmlcov *
+recursive-exclude .github *

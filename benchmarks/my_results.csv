@@ -1,0 +1,10 @@
+Dataset,Stage,Time (s),Peak Memory (MB)
+100,Load Workbooks,0.35381,1.69
+100,Clean Invoices,0.034456,1.69
+100,Validate Invoices,0.000851,1.69
+100,Duplicate Detection,0.003318,1.69
+100,Invoice Matching,0.000459,1.69
+100,Reconciliation,0.007513,1.69
+100,Statistics,0.000101,1.69
+100,Report Generation,1.030058,2.06
+100,TOTAL,1.430566,2.06

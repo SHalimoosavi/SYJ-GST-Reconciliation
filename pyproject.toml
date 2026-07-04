@@ -1,0 +1,91 @@
+[build-system]
+requires = [
+    "setuptools>=75.0",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "syj-gst-reconciliation"
+version = "1.1.0"
+description = "Production-ready GST Invoice Reconciliation Tool for comparing supplier and purchase invoices."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    { name = "SYJ Open Source" }
+]
+
+keywords = [
+    "gst",
+    "invoice",
+    "reconciliation",
+    "excel",
+    "finance",
+    "accounting",
+    "tax",
+    "python",
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "openpyxl>=3.1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation"
+Repository = "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation"
+Issues = "https://github.com/SHalimoosavi/SYJ-GST-Reconciliation/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
+    "pytest-xdist>=3.8",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "config",
+    "core",
+    "models",
+    "utils",
+    "benchmarks",
+]
+
+exclude = [
+    "tests",
+    "reports",
+    "samples",
+    "docs",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+python_files = [
+    "test_*.py",
+]
+
+addopts = [
+    "-v",
+]

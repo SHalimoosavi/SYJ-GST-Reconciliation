@@ -1,0 +1,682 @@
+2026-06-29 03:06:59 | INFO     | SYJ_GST | Application Started
+2026-06-29 03:06:59 | WARNING  | SYJ_GST | Sample Warning
+2026-06-29 03:06:59 | ERROR    | SYJ_GST | Sample Error
+2026-06-29 03:42:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:42:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:44:29 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:44:29 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:46:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:46:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:47:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:47:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:47:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 03:47:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:50:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:50:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:50:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 03:50:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:52:30 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:52:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:52:31 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 03:52:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:54:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:54:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:54:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 03:54:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:57:07 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 03:57:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 03:57:07 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 03:57:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:05:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 04:05:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:05:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 04:05:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:07:51 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 04:07:51 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:07:51 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 04:07:51 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:27:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 04:27:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 04:27:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 04:27:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 08:42:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-06-29 08:42:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 08:42:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-06-29 08:42:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 08:55:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_load_valid_workbook0/supplier.xlsx
+2026-06-29 08:55:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 08:55:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_load_with_header_aliases0/aliases.xlsx
+2026-06-29 08:55:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_empty_worksheet_raises_er0/empty.xlsx
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_missing_required_headers0/missing_headers.xlsx
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-06-29 08:55:35 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_multiple_invoices_load_su0/multiple.xlsx
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_load_specific_worksheet0/named_sheet.xlsx
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 08:55:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-0/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_load_valid_workbook0/supplier.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_load_with_header_aliases0/aliases.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_empty_worksheet_raises_er0/empty.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_missing_required_headers0/missing_headers.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-06-29 09:00:43 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-06-29 09:00:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-06-29 09:00:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_multiple_invoices_load_su0/multiple.xlsx
+2026-06-29 09:00:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-06-29 09:00:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_load_specific_worksheet0/named_sheet.xlsx
+2026-06-29 09:00:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-06-29 09:00:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-2/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-07-04 08:18:22 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 08:18:22 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 08:18:22 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: GSTIN is missing.
+2026-07-04 08:18:22 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: Negative taxable value.
+2026-07-04 08:18:22 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 08:34:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:34:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:34:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:34:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:39:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:39:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:39:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:39:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:39:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:39:16 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:39:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:39:16 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:42:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:42:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:42:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:42:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:47 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:48 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:49 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:51 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:51 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:51 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:51 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:52 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:53 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:54 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:55 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:56 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 08:44:57 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_load_valid_workbook0/supplier.xlsx
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_load_with_header_aliases0/aliases.xlsx
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_empty_worksheet_raises_er0/empty.xlsx
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_missing_required_headers0/missing_headers.xlsx
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-07-04 09:35:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-07-04 09:35:09 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_multiple_invoices_load_su0/multiple.xlsx
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_load_specific_worksheet0/named_sheet.xlsx
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-3/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:16 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:16 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:17 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:18 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:19 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:20 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:35:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:35:23 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:35:23 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:35:23 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: GSTIN is missing.
+2026-07-04 09:35:23 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: Negative taxable value.
+2026-07-04 09:35:23 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_load_valid_workbook0/supplier.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_load_with_header_aliases0/aliases.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_empty_worksheet_raises_er0/empty.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_missing_required_headers0/missing_headers.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-07-04 09:43:22 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_multiple_invoices_load_su0/multiple.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_load_specific_worksheet0/named_sheet.xlsx
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 09:43:22 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-4/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:23 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:24 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:25 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:26 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:27 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:28 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:28 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:28 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:28 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:29 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:30 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:31 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:43:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:43:36 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:43:36 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:43:36 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: GSTIN is missing.
+2026-07-04 09:43:36 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: Negative taxable value.
+2026-07-04 09:43:37 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 09:51:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 09:51:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:51:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 09:51:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 09:56:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/supplier.xlsx
+2026-07-04 09:56:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 09:56:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/purchase.xlsx
+2026-07-04 09:56:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 09:56:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/supplier.xlsx
+2026-07-04 09:56:16 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 09:56:16 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/purchase.xlsx
+2026-07-04 09:56:17 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 09:56:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/10000/supplier.xlsx
+2026-07-04 09:56:50 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=10000 Skipped=0
+2026-07-04 09:56:50 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/10000/purchase.xlsx
+2026-07-04 09:57:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=10000 Skipped=0
+2026-07-04 10:03:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/supplier.xlsx
+2026-07-04 10:03:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:03:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/purchase.xlsx
+2026-07-04 10:03:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:03:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/supplier.xlsx
+2026-07-04 10:03:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:03:21 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/purchase.xlsx
+2026-07-04 10:03:21 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:03:23 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/supplier.xlsx
+2026-07-04 10:03:25 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 10:03:25 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/purchase.xlsx
+2026-07-04 10:03:26 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 10:03:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/supplier.xlsx
+2026-07-04 10:03:46 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 10:03:46 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/1000/purchase.xlsx
+2026-07-04 10:03:48 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1000 Skipped=0
+2026-07-04 10:04:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/supplier.xlsx
+2026-07-04 10:04:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:04:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/purchase.xlsx
+2026-07-04 10:04:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:04:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/supplier.xlsx
+2026-07-04 10:04:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:04:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/benchmarks/datasets/100/purchase.xlsx
+2026-07-04 10:04:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=100 Skipped=0
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_load_valid_workbook0/supplier.xlsx
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_load_with_header_aliases0/aliases.xlsx
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_empty_worksheet_raises_er0/empty.xlsx
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_missing_required_headers0/missing_headers.xlsx
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-07-04 10:30:01 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-07-04 10:30:01 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_multiple_invoices_load_su0/multiple.xlsx
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_load_specific_worksheet0/named_sheet.xlsx
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-5/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:02 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:03 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:04 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:05 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:06 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:06 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:06 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:06 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:06 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:07 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:08 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:08 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:09 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:10 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:10 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:11 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:12 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:13 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:14 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:14 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:15 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:17 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 10:30:17 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 10:30:17 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: GSTIN is missing.
+2026-07-04 10:30:17 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: Negative taxable value.
+2026-07-04 10:30:17 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_load_valid_workbook0/supplier.xlsx
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_load_with_header_aliases0/aliases.xlsx
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_empty_worksheet_raises_er0/empty.xlsx
+2026-07-04 10:30:32 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_missing_required_headers0/missing_headers.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_blank_rows_are_skipped0/blank_rows.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=2
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_invalid_gstin_row_is_skip0/invalid_gstin.xlsx
+2026-07-04 10:30:33 | WARNING  | SYJ_GST | Skipping worksheet row 2: Invalid GSTIN: INVALID_GSTIN
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=0 Skipped=1
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_multiple_invoices_load_su0/multiple.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_load_specific_worksheet0/named_sheet.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=1 Skipped=0
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/usr/tmp/pytest-of-u0_a370/pytest-6/test_invalid_sheet_name_raises0/supplier.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:33 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:34 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:34 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:35 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:36 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:37 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:38 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:38 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:38 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:38 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:39 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:39 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:39 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:39 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:40 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:40 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:40 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:40 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:41 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:42 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:43 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:44 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:44 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:45 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/supplier_sample.xlsx
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Loading workbook: /data/data/com.termux/files/home/SYJ-GST-Reconciliation/samples/purchase_sample.xlsx
+2026-07-04 10:30:46 | INFO     | SYJ_GST | Workbook loaded successfully. Invoices=2 Skipped=0
+2026-07-04 10:30:48 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 10:30:48 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
+2026-07-04 10:30:48 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: GSTIN is missing.
+2026-07-04 10:30:48 | WARNING  | SYJ_GST | Invoice 'INV001' skipped: Negative taxable value.
+2026-07-04 10:30:48 | WARNING  | SYJ_GST | Invoice '' skipped: Invoice number is missing.
