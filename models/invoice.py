@@ -75,6 +75,9 @@ class Invoice:
     # GSTR-2B provenance; status is source data, never inferred.
     ims_status: str = "Not supplied by source"
 
+    # GSTN itcavl: Y/N mapped to available/unavailable; source omission is explicit.
+    itc_availability: str = "not supplied by source"
+
     original_invoice_number: str = ""
 
     original_invoice_date: str = ""
@@ -151,6 +154,11 @@ class Invoice:
             "cess": float(self.cess),
             "total_amount": float(self.total_amount),
             "source": self.source,
+            "ims_status": self.ims_status,
+            "itc_availability": self.itc_availability,
+            "original_invoice_number": self.original_invoice_number,
+            "original_invoice_date": self.original_invoice_date,
+            "amendment_table": self.amendment_table,
             "row_number": self.row_number,
             "status": self.reconciliation_status,
             "remarks": self.remarks,
