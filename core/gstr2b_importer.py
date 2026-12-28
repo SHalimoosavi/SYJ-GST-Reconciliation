@@ -8,6 +8,7 @@ inferred. Real GSTN exports must be validated before production use.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -30,11 +31,11 @@ class GSTR2BMetadata:
 
 def _period(value: object) -> str:
     text = str(value or "").strip().replace("-", "").replace("/", "")
-    if len(text) == 6 and text[:2].isdigit() and text[2:].isdigit():
+    if re.fullmatch(r"(0[1-9]|1[0-2])\\d{4}", text):
         return text
-    if len(text) == 6 and text[:4].isdigit() and text[4:].isdigit():
+    if re.fullmatch(r"\\d{4}(0[1-9]|1[0-2])", text):
         return text[4:] + text[:4]
-    raise ValueError(f"Invalid GSTR-2B return period: {value!r}; expected MMYYYY")
+    raise ValueError(f"Invalid GSTR-2B return period: {value!r}; expected MMYYYY or YYYYMM")
 
 
 def _check_metadata(recipient: str, period: str, expected_gstin: str | None,
@@ -234,12 +235,31 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                     result.skipped_rows += 1
                     result.rejected_rows.append(RejectedRow(str(source), ws.title, row_no, str(exc)))
     finally:
-        book.close()
+        pass
     if not result.invoices:
         raise ValueError("No GSTR-2B document table with recognised headers was found in the Excel workbook.")
-    # Excel summary metadata varies by portal export version. Expected identity
-    # checks are mandatory only when callers explicitly supply expected values.
-    metadata = GSTR2BMetadata()
-    if expected_recipient_gstin or expected_period:
-        raise ValueError("Cannot verify recipient GSTIN/return period from this Excel layout; use the JSON export or provide a verified metadata-bearing workbook.")
+    recipient = ""
+    return_period = ""
+    recipient_labels = {"gstin of recipient", "recipient gstin", "gstin of taxpayer"}
+    period_labels = {"return period", "tax period", "gstr-2b period"}
+    for meta_ws in book.worksheets:
+        for meta_row in meta_ws.iter_rows(min_row=1, max_row=min(meta_ws.max_row, 30), values_only=True):
+            for index, value in enumerate(meta_row):
+                if not isinstance(value, str):
+                    continue
+                label = value.strip().lower().rstrip(":")
+                next_value = meta_row[index + 1] if index + 1 < len(meta_row) else None
+                if label in recipient_labels and next_value:
+                    recipient = str(next_value).strip()
+                if label in period_labels and next_value:
+                    return_period = str(next_value).strip()
+    metadata = _check_metadata(recipient, return_period, expected_recipient_gstin, expected_period)
+    amendments = [item for item in result.invoices if item.original_invoice_number]
+    for amendment in amendments:
+        result.invoices = [item for item in result.invoices if not (
+            item is not amendment and item.gstin == amendment.gstin
+            and item.document_type == amendment.document_type
+            and item.invoice_number.upper() == amendment.original_invoice_number.upper()
+        )]
+    book.close()
     return result, metadata
