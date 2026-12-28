@@ -44,7 +44,7 @@ from models.load_result import LoadResult, RejectedRow
 from utils.files import ensure_readable
 from utils.gst import ensure_valid_gstin
 from utils.dates import parse_invoice_date
-from utils.numbers import normalize_amount
+from utils.numbers import normalize_amount, amounts_equal
 
 # ============================================================================
 # PRIVATE HELPERS
@@ -188,7 +188,7 @@ def _create_invoice(
             raise ValidationError(f"Missing monetary value: {column}")
         return normalize_amount(raw)
 
-    return Invoice(
+    invoice = Invoice(
         gstin=ensure_valid_gstin(
             value("gstin")
         ),
@@ -213,6 +213,9 @@ def _create_invoice(
 
         total_amount=amount("total_amount"),
     )
+    if not amounts_equal(invoice.total_amount, invoice.expected_total()):
+        raise ValidationError("Invoice total does not equal taxable value plus taxes")
+    return invoice
 
 
 def _load_rows(
