@@ -54,6 +54,11 @@ HEADERS = [
     "Status",
     "Mismatch Count",
     "Mismatches",
+    "Supplier IMS Status",
+    "Supplier ITC Availability",
+    "Amendment Table",
+    "Original Invoice Number",
+    "Original Invoice Date",
 ]
 
 
@@ -151,6 +156,11 @@ def _append_result(
             result.status,
             result.mismatch_count,
             mismatches,
+            supplier.ims_status,
+            supplier.itc_availability,
+            supplier.amendment_table,
+            supplier.original_invoice_number,
+            supplier.original_invoice_date,
         ],
     )
 
