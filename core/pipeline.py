@@ -188,7 +188,6 @@ def run_reconciliation(
         output_file=output_file,
         overwrite=overwrite,
         rejected_rows=supplier_result.rejected_rows + purchase_result.rejected_rows,
-        source_metadata=source_metadata,
     )
 
     return PipelineResult(
@@ -199,6 +198,7 @@ def run_reconciliation(
         supplier_duplicates=supplier_duplicates,
         purchase_duplicates=purchase_duplicates,
         rejected_rows=supplier_result.rejected_rows + purchase_result.rejected_rows,
+        source_metadata=source_metadata,
     )
 
 __all__ = [
