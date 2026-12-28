@@ -79,8 +79,11 @@ def test_missing_mandatory_value_or_tax_rejects_row(tmp_path, missing):
     else:
         document["itms"][0]["itm_det"].pop(missing)
     path = _write(tmp_path, document, envelope={"gstin": GSTIN, "rtnprd": "042026"})
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["data"]["docdata"]["b2b"][0]["inv"].append(_doc(inum="VALID-SIBLING"))
+    path.write_text(json.dumps(payload), encoding="utf-8")
     result, _ = load_gstr2b_json(path)
-    assert result.loaded_rows == 0
+    assert result.loaded_rows == 1
     assert result.skipped_rows == 1
     assert result.rejected_rows
     assert "missing" in result.rejected_rows[0].reason.lower()
