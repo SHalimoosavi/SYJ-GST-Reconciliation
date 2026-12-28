@@ -56,6 +56,8 @@ def test_itc_risk_is_nonnegative_and_discloses_unavailable_and_credit_notes(tmp_
         "gstin": "29ABCDE1234F1ZW", "rtnprd": "042026",
         "data": {"docdata": {"b2b": [{"ctin": "27AAPFU0939F1ZV", "inv": [
             {"inum": "UNAVAILABLE", "dt": "01-04-2026", "val": 118, "itcavl": "N",
+             "itms": [{"itm_det": {"txval": 100, "igst": 0, "cgst": 9, "sgst": 9, "cess": 0}}]},
+            {"inum": "UNAVAILABLE-MATCHED", "dt": "01-04-2026", "val": 118, "itcavl": "N",
              "itms": [{"itm_det": {"txval": 100, "igst": 0, "cgst": 9, "sgst": 9, "cess": 0}}]}
         ]}], "cdnr": [{"ctin": "27AAPFU0939F1ZV", "nt": [
             {"nt_num": "CN-1", "nt_dt": "02-04-2026", "ntty": "C", "val": 118, "itcavl": "Y",
@@ -69,11 +71,12 @@ def test_itc_risk_is_nonnegative_and_discloses_unavailable_and_credit_notes(tmp_
     sheet = workbook.active
     sheet.append(["GSTIN", "Invoice No", "Invoice Date", "Taxable Value", "CGST", "SGST", "IGST", "CESS", "Total Amount"])
     sheet.append(["27AAPFU0939F1ZV", "PUR-1", "03/04/2026", 50, 4.5, 4.5, 0, 0, 59])
+    sheet.append(["27AAPFU0939F1ZV", "UNAVAILABLE-MATCHED", "01/04/2026", 100, 8, 8, 0, 0, 116])
     workbook.save(purchase)
     workbook.close()
 
     result = run_reconciliation(supplier, purchase, tmp_path / "report.xlsx", overwrite=True)
     assert result.statistics.estimated_itc_at_risk == 0
     assert result.statistics.estimated_itc_at_risk >= 0
-    assert result.statistics.unavailable_itc == 18
+    assert result.statistics.unavailable_itc == 36
     assert result.statistics.credit_note_exposure == 18
