@@ -34,10 +34,10 @@ with tempfile.TemporaryDirectory() as tmp:
             "inv": [
                 {"inum": "G2B-1", "idt": "01-04-2026", "val": 118,
                  "itms": [{"num": 1, "itm_det": {"txval": 100, "camt": 9, "samt": 9, "iamt": 0, "csamt": 0}}],
-                 "ims_status": "Accepted"},
+                 "ims_status": "Accepted", "itcavl": "N"},
                 {"inum": "G2B-2", "idt": "02-04-2026", "val": 59,
                  "itms": [{"num": 1, "itm_det": {"txval": 50, "camt": 4.5, "samt": 4.5, "iamt": 0, "csamt": 0}}],
-                 "ims_status": "Accepted"}
+                 "ims_status": "Accepted", "itcavl": "Y"}
             ]}]}}
     }
     gstr_json = tmp_path / "gstr2b.json"
@@ -107,6 +107,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert gstr_page.locator('[data-metric="Supplier only"] strong').inner_text() == "1"
             risk = gstr_page.locator('[data-metric="Estimated ITC at risk (reconciliation estimate)"] strong').inner_text()
             assert "9.00" in risk, risk
+            unavailable = gstr_page.locator('[data-metric="Unavailable ITC (source marked unavailable)"] strong').inner_text()
+            assert "18.00" in unavailable, unavailable
             gstr_page.close()
 
             # Exercise the browser's explicit GSTR-2B Excel selector and importer.
@@ -143,6 +145,10 @@ with tempfile.TemporaryDirectory() as tmp:
             mobile.click("#sample")
             mobile.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
             assert mobile.locator("#status").inner_text().startswith("Completed"), mobile.locator("#status").inner_text()
+            card_bg, page_bg = mobile.evaluate("() => [getComputedStyle(document.querySelector('.card')).backgroundColor, getComputedStyle(document.body).backgroundColor]")
+            assert card_bg != page_bg, (card_bg, page_bg)
+            chart_font = mobile.locator("#chart text").first.evaluate("(node) => parseFloat(getComputedStyle(node).fontSize)")
+            assert chart_font >= 16, chart_font
             mobile.screenshot(path=str(root / "browser-smoke-mobile.png"), full_page=True)
             browser.close()
     finally:
