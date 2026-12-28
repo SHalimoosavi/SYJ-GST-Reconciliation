@@ -1,0 +1,22 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+# Local inputs and generated reports
+reports/
+.env
+.env.*
+!.env.example
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
