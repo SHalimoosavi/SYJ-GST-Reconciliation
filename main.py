@@ -155,6 +155,10 @@ def compare(
 
     if stats.estimated_itc_at_risk is not None:
         console.print(f"Estimated ITC at risk (reconciliation estimate): ₹{stats.estimated_itc_at_risk:,.2f}")
+        if stats.unavailable_itc is not None:
+            console.print(f"Unavailable ITC (source marked unavailable): ₹{stats.unavailable_itc:,.2f}")
+        if stats.credit_note_exposure is not None:
+            console.print(f"Credit note exposure (reported separately): ₹{stats.credit_note_exposure:,.2f}")
 
     console.print()
 
