@@ -15,6 +15,7 @@ Version     : 1.0.0
 from __future__ import annotations
 
 from pathlib import Path
+from config.constants import VERSION
 
 from openpyxl import Workbook
 
@@ -133,7 +134,7 @@ def test_build_report_context() -> None:
         "SYJ GST Invoice Reconciliation Tool"
     )
 
-    assert context.version == "1.1.0"
+    assert context.version == VERSION
 
     assert context.supplier_file == Path(
         "supplier.xlsx"
@@ -258,7 +259,7 @@ from openpyxl import load_workbook
 from core.exporter import export_report
 
 
-def test_export_report_returns_path() -> None:
+def test_export_report_returns_path(tmp_path) -> None:
     """
     export_report() should return the generated report path.
     """
@@ -271,7 +272,7 @@ def test_export_report_returns_path() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
     )
 
     assert isinstance(
@@ -284,7 +285,7 @@ def test_export_report_returns_path() -> None:
     assert report.exists()
 
 
-def test_export_report_creates_workbook() -> None:
+def test_export_report_creates_workbook(tmp_path) -> None:
     """
     Generated report should be a valid Excel workbook.
     """
@@ -297,7 +298,7 @@ def test_export_report_creates_workbook() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
     )
 
     workbook = load_workbook(
@@ -312,7 +313,7 @@ def test_export_report_creates_workbook() -> None:
     workbook.close()
 
 
-def test_export_report_contains_expected_sheets() -> None:
+def test_export_report_contains_expected_sheets(tmp_path) -> None:
     """
     Core worksheets should exist.
     """
@@ -325,7 +326,7 @@ def test_export_report_contains_expected_sheets() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
     )
 
     workbook = load_workbook(
@@ -351,7 +352,7 @@ def test_export_report_contains_expected_sheets() -> None:
     workbook.close()
 
 
-def test_export_report_can_be_opened_multiple_times() -> None:
+def test_export_report_can_be_opened_multiple_times(tmp_path) -> None:
     """
     Workbook should close cleanly after export.
     """
@@ -364,7 +365,7 @@ def test_export_report_can_be_opened_multiple_times() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
     )
 
     wb1 = load_workbook(
@@ -388,9 +389,9 @@ def test_export_report_can_be_opened_multiple_times() -> None:
 # ============================================================================
 
 
-def test_export_report_overwrites_existing_file() -> None:
+def test_export_report_overwrites_existing_file(tmp_path) -> None:
     """
-    Exporting twice should overwrite the existing report
+    Explicit overwrite should replace the existing report
     without raising an exception.
     """
 
@@ -402,7 +403,7 @@ def test_export_report_overwrites_existing_file() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
     )
 
     report2 = export_report(
@@ -413,7 +414,8 @@ def test_export_report_overwrites_existing_file() -> None:
         purchase_duplicates=_duplicates(),
         supplier_file="supplier.xlsx",
         purchase_file="purchase.xlsx",
-        output_file="reports/Mismatch_Report.xlsx",
+        output_file=tmp_path / "Mismatch_Report.xlsx",
+        overwrite=True,
     )
 
     assert report1 == report2
