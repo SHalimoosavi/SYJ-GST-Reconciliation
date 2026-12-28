@@ -26,6 +26,7 @@ from openpyxl.worksheet.worksheet import Worksheet
 from config.settings import settings
 
 from core.exceptions import (
+    ValidationError,
     EmptyWorksheetError,
     WorkbookLoadError,
     WorksheetNotFoundError,
@@ -181,6 +182,12 @@ def _create_invoice(
 
         return row[index]
 
+    def amount(column: str):
+        raw = value(column)
+        if raw is None or (isinstance(raw, str) and not raw.strip()):
+            raise ValidationError(f"Missing monetary value: {column}")
+        return normalize_amount(raw)
+
     return Invoice(
         gstin=ensure_valid_gstin(
             value("gstin")
@@ -194,29 +201,17 @@ def _create_invoice(
             value("invoice_date")
         ),
 
-        taxable_value=normalize_amount(
-            value("taxable_value")
-        ),
+        taxable_value=amount("taxable_value"),
 
-        cgst=normalize_amount(
-            value("cgst")
-        ),
+        cgst=amount("cgst"),
 
-        sgst=normalize_amount(
-            value("sgst")
-        ),
+        sgst=amount("sgst"),
 
-        igst=normalize_amount(
-            value("igst")
-        ),
+        igst=amount("igst"),
 
-        cess=normalize_amount(
-            value("cess")
-        ),
+        cess=amount("cess"),
 
-        total_amount=normalize_amount(
-            value("total_amount")
-        ),
+        total_amount=amount("total_amount"),
     )
 
 
