@@ -31,9 +31,9 @@ class GSTR2BMetadata:
 
 def _period(value: object) -> str:
     text = str(value or "").strip().replace("-", "").replace("/", "")
-    if re.fullmatch(r"(0[1-9]|1[0-2])\\d{4}", text):
+    if re.fullmatch(r"(0[1-9]|1[0-2])\d{4}", text):
         return text
-    if re.fullmatch(r"\\d{4}(0[1-9]|1[0-2])", text):
+    if re.fullmatch(r"\d{4}(0[1-9]|1[0-2])", text):
         return text[4:] + text[:4]
     raise ValueError(f"Invalid GSTR-2B return period: {value!r}; expected MMYYYY or YYYYMM")
 
