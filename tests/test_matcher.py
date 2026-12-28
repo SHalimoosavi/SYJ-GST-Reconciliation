@@ -29,7 +29,7 @@ from core.matcher import (
 
 def _invoice(
     invoice_number: str,
-    gstin: str = "29ABCDE1234F1Z5",
+    gstin: str = "29ABCDE1234F1ZW",
 ) -> Invoice:
     """
     Create a standard invoice.
@@ -191,14 +191,14 @@ def test_same_invoice_number_different_gstin() -> None:
     supplier = [
         _invoice(
             "INV001",
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
         ),
     ]
 
     purchase = [
         _invoice(
             "INV001",
-            "27ABCDE1234F1Z5",
+            "27ABCDE1234F1Z0",
         ),
     ]
 
@@ -368,18 +368,18 @@ def test_business_key_uniqueness() -> None:
     supplier = [
         _invoice(
             "INV001",
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
         ),
         _invoice(
             "INV001",
-            "27ABCDE1234F1Z5",
+            "27ABCDE1234F1Z0",
         ),
     ]
 
     purchase = [
         _invoice(
             "INV001",
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
         ),
     ]
 
