@@ -217,7 +217,10 @@ def test_empty_header_list_is_invalid() -> None:
 
     assert not result.is_valid
 
-    assert len(result.missing_columns) == 9
+    assert set(result.missing_columns) == {
+        "gstin", "invoice_number", "invoice_date", "taxable_value",
+        "cgst", "sgst", "igst", "total_amount",
+    }
 
 
 def test_duplicate_headers_keep_first_occurrence() -> None:
