@@ -182,7 +182,8 @@ def run_reconciliation(
             if x.document_type != "CREDIT_NOTE" and x.itc_availability != "unavailable"
         ), Decimal("0"))
         for item in reconciliation_results:
-            if not item.is_match and item.supplier.document_type != "CREDIT_NOTE":
+            if (not item.is_match and item.supplier.document_type != "CREDIT_NOTE"
+                    and item.supplier.itc_availability != "unavailable"):
                 risk += sum((
                     abs(getattr(item.supplier, field) - getattr(item.purchase, field))
                     for field in ("igst", "cgst", "sgst", "cess")
