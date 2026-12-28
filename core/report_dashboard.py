@@ -265,7 +265,7 @@ def _build_dashboard(
     write_kv(
         worksheet,
         row,
-        "Match %",
+        "Pair accuracy % (matched pairs only)",
         context.statistics.match_percentage,
     )
 
@@ -274,9 +274,12 @@ def _build_dashboard(
     write_kv(
         worksheet,
         row,
-        "Mismatch %",
+        "Pair mismatch % (matched pairs only)",
         context.statistics.mismatch_percentage,
     )
+
+    write_kv(worksheet, row + 1, "Supplier coverage % (unique valid)", context.statistics.supplier_match_rate)
+    write_kv(worksheet, row + 2, "Purchase coverage % (unique valid)", context.statistics.purchase_match_rate)
 
     autosize_and_finalize(
         worksheet,
@@ -362,12 +365,14 @@ def _build_summary(
             "Purchase Duplicate Groups",
             context.purchase_duplicates.duplicate_count,
         ),
+        ("Supplier coverage % (unique valid)", context.statistics.supplier_match_rate),
+        ("Purchase coverage % (unique valid)", context.statistics.purchase_match_rate),
         (
-            "Match Percentage",
+            "Pair accuracy % (matched pairs only)",
             context.statistics.match_percentage,
         ),
         (
-            "Mismatch Percentage",
+            "Pair mismatch % (matched pairs only)",
             context.statistics.mismatch_percentage,
         ),
     ]
