@@ -69,6 +69,7 @@ def compare(
         "-o",
         help="Output report path",
     ),
+    overwrite: bool = typer.Option(False, "--overwrite", help="Replace an existing report"),
 ) -> None:
     """
     Compare supplier and purchase GST invoices.
@@ -104,6 +105,7 @@ def compare(
             supplier_file=supplier,
             purchase_file=purchase,
             output_file=output,
+            overwrite=overwrite,
         )
 
     except Exception as exc:
