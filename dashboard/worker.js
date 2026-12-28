@@ -37,7 +37,7 @@ self.onmessage = async ({data}) => {
     self.postMessage({progress:"reconcile"});
     const args = [supplierPath, "/purchase.xlsx", "/report.xlsx",
       data.supplierFormat || "auto", data.recipientGstin || null, data.period || null];
-    const call = "browser_bridge.run(" + args.map(v => JSON.stringify(v)).join(",") + ")";
+    const call = "browser_bridge.run(" + args.map(v => v === null ? "None" : JSON.stringify(v)).join(",") + ")";
     const result = JSON.parse(py.runPython(call));
     const report = py.FS.readFile("/report.xlsx").slice();
     self.postMessage({progress:"report"});
