@@ -31,7 +31,6 @@ REQUIRED_COLUMNS = {
     "cgst",
     "sgst",
     "igst",
-    "cess",
     "total_amount",
 }
 
@@ -41,6 +40,7 @@ REQUIRED_COLUMNS = {
 # ============================================================================
 
 HEADER_ALIASES = {
+    "supplier_name": ["supplier name", "vendor name"],
     "document_type": ["document type", "doc type"],
     "gstin": [
         "gstin",
