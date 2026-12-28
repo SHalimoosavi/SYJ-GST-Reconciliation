@@ -5,8 +5,9 @@ from core.pipeline import run_reconciliation
 from config.constants import VERSION
 
 
-def run(supplier_path, purchase_path, report_path):
-    result = run_reconciliation(supplier_path, purchase_path, report_path, overwrite=True)
+def run(supplier_path, purchase_path, report_path, supplier_format="auto", recipient_gstin=None, period=None):
+    result = run_reconciliation(supplier_path, purchase_path, report_path, overwrite=True,
+                                supplier_format=supplier_format, recipient_gstin=recipient_gstin, period=period)
     rows = []
     for item in result.reconciliation_results:
         if not item.is_match:

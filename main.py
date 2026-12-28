@@ -70,6 +70,9 @@ def compare(
         help="Output report path",
     ),
     overwrite: bool = typer.Option(False, "--overwrite", help="Replace an existing report"),
+    gstr2b_excel: bool = typer.Option(False, "--gstr2b-excel", help="Treat supplier workbook as a GSTR-2B multi-sheet export"),
+    recipient_gstin: str | None = typer.Option(None, "--recipient-gstin", help="Expected recipient GSTIN for GSTR-2B JSON validation"),
+    period: str | None = typer.Option(None, "--period", help="Expected GSTR-2B tax period in MMYYYY format"),
 ) -> None:
     """
     Compare supplier and purchase GST invoices.
@@ -106,6 +109,9 @@ def compare(
             purchase_file=purchase,
             output_file=output,
             overwrite=overwrite,
+            supplier_format="gstr2b" if gstr2b_excel else "auto",
+            recipient_gstin=recipient_gstin,
+            period=period,
         )
 
     except Exception as exc:
@@ -140,6 +146,7 @@ def compare(
                     f"Pair accuracy %   : {stats.match_percentage}",
                     f"Supplier coverage : {stats.supplier_match_rate}%",
                     f"Purchase coverage : {stats.purchase_match_rate}%",
+                    f"Estimated ITC at risk : ₹{stats.estimated_itc_at_risk:,.2f}",
                 ]
             ),
             title="Summary",

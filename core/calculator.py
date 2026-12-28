@@ -51,6 +51,9 @@ class ReconciliationStatistics:
 
     supplier_match_rate: float = 0.0
 
+    # Populated only for GSTR-2B source reconciliations.
+    estimated_itc_at_risk: float = 0.0
+
 
 # ============================================================================
 # PRIVATE HELPERS

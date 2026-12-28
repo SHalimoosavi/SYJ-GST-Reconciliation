@@ -280,6 +280,7 @@ def _build_dashboard(
 
     write_kv(worksheet, row + 1, "Supplier coverage % (unique valid)", context.statistics.supplier_match_rate)
     write_kv(worksheet, row + 2, "Purchase coverage % (unique valid)", context.statistics.purchase_match_rate)
+    write_kv(worksheet, row + 3, "Estimated ITC at risk (₹; reconciliation estimate)", context.statistics.estimated_itc_at_risk)
 
     autosize_and_finalize(
         worksheet,
@@ -367,6 +368,7 @@ def _build_summary(
         ),
         ("Supplier coverage % (unique valid)", context.statistics.supplier_match_rate),
         ("Purchase coverage % (unique valid)", context.statistics.purchase_match_rate),
+        ("Estimated ITC at risk (₹; reconciliation estimate)", context.statistics.estimated_itc_at_risk),
         (
             "Pair accuracy % (matched pairs only)",
             context.statistics.match_percentage,
