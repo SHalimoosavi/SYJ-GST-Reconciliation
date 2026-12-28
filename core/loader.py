@@ -188,6 +188,8 @@ def _create_invoice(
 
     def amount(column: str):
         raw = value(column)
+        if column == "cess" and column not in header_map:
+            return normalize_amount(0)
         if raw is None or (isinstance(raw, str) and not raw.strip()):
             raise ValidationError(f"Missing monetary value: {column}")
         return normalize_amount(raw)
@@ -197,6 +199,7 @@ def _create_invoice(
         raise ValidationError(f"Unsupported document type: {kind}")
     invoice = Invoice(
         document_type=kind,
+        supplier_name=str(value("supplier_name") or "").strip(),
         gstin=ensure_valid_gstin(
             value("gstin")
         ),
