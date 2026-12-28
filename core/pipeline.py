@@ -164,14 +164,30 @@ def run_reconciliation(
         reconciliation_results,
     )
     if is_gstr2b:
-        # Estimated exposure: unmatched 2B tax + absolute tax-head deltas.
+        # Reconciliation exposure is non-negative and excludes credit notes
+        # (reported separately) and rows explicitly marked unavailable.
         from decimal import Decimal
-        risk = sum((x.total_gst() for x in matches.supplier_only), Decimal("0"))
+        source_invoices = supplier_result.invoices
+        credit_notes = [x for x in source_invoices if x.document_type == "CREDIT_NOTE"]
+        unavailable = [x for x in source_invoices if x.itc_availability == "unavailable"]
+        statistics.credit_note_exposure = float(sum(
+            (abs(x.total_gst()) for x in credit_notes), Decimal("0")
+        ))
+        statistics.unavailable_itc = float(sum(
+            (max(Decimal("0"), x.total_gst()) for x in unavailable), Decimal("0")
+        ))
+        risk = sum((
+            max(Decimal("0"), x.total_gst())
+            for x in matches.supplier_only
+            if x.document_type != "CREDIT_NOTE" and x.itc_availability != "unavailable"
+        ), Decimal("0"))
         for item in reconciliation_results:
-            if not item.is_match:
-                risk += sum((abs(getattr(item.supplier, field) - getattr(item.purchase, field))
-                             for field in ("igst", "cgst", "sgst", "cess")), Decimal("0"))
-        statistics.estimated_itc_at_risk = float(risk)
+            if not item.is_match and item.supplier.document_type != "CREDIT_NOTE":
+                risk += sum((
+                    abs(getattr(item.supplier, field) - getattr(item.purchase, field))
+                    for field in ("igst", "cgst", "sgst", "cess")
+                ), Decimal("0"))
+        statistics.estimated_itc_at_risk = float(max(Decimal("0"), risk))
 
     # ------------------------------------------------------------------
     # Export
