@@ -133,6 +133,9 @@ def _read_headers(
         list(row)
     )
 
+    if validation.duplicate_columns:
+        raise ValueError(f"Duplicate columns: {', '.join(validation.duplicate_columns)}")
+
     if not validation.is_valid:
 
         missing = ", ".join(
