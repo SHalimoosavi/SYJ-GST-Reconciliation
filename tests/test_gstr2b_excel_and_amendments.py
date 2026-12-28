@@ -57,12 +57,12 @@ def test_gstr2b_json_amendment_replaces_original(tmp_path):
         "data": {"docdata": {
             "b2b": [{"ctin": "27AAPFU0939F1ZV", "inv": [
                 {"inum": "OLD", "idt": "01-04-2026", "val": 118,
-                 "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9}}]}
+                 "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9, "iamt": 0, "csamt": 0}}]}
             ]}],
             "b2ba": [{"ctin": "27AAPFU0939F1ZV", "inv": [
                 {"inum": "NEW", "idt": "02-04-2026", "oinum": "OLD", "oidt": "01-04-2026",
                  "val": 118, "ims_status": "Accepted",
-                 "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9}}]}
+                 "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9, "iamt": 0, "csamt": 0}}]}
             ]}]
         }}
     }
@@ -81,7 +81,7 @@ def test_gstr2b_json_credit_note_is_negative(tmp_path):
         "data": {"docdata": {"cdnr": [{"ctin": "27AAPFU0939F1ZV", "nt": [
             {"nt_num": "CN-1", "nt_dt": "03-04-2026", "ntty": "C", "val": 118,
              "ims_status": "Rejected",
-             "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9}}]}
+             "itms": [{"itm_det": {"txval": 100, "camt": 9, "samt": 9, "iamt": 0, "csamt": 0}}]}
         ]}]}}
     }
     path = tmp_path / "credit.json"
