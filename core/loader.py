@@ -37,6 +37,7 @@ from core.header_validator import (
 )
 
 from core.logger import logger
+from core.validator import validate_invoice
 
 from models.invoice import Invoice
 from models.load_result import LoadResult, RejectedRow
@@ -277,6 +278,7 @@ def _load_rows(
                 header_map,
             )
 
+            validate_invoice(invoice)
             invoice.source = source
             invoice.row_number = row_number
             result.invoices.append(invoice)
