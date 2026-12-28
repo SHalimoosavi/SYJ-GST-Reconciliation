@@ -36,7 +36,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Syntax Check
         run: |
@@ -55,3 +55,16 @@ jobs:
         with:
           name: coverage-report
           path: coverage.xml
+
+      - name: Generate synthetic sample reconciliation
+        run: |
+          python samples/create_samples.py
+          python main.py samples/supplier_sample.xlsx samples/purchase_sample.xlsx --output sample-report.xlsx
+          test -s sample-report.xlsx
+
+      - name: Upload synthetic reconciliation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-reconciliation-report
+          path: sample-report.xlsx
+          if-no-files-found: error
