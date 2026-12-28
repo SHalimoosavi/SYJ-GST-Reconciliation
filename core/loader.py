@@ -191,7 +191,11 @@ def _create_invoice(
             raise ValidationError(f"Missing monetary value: {column}")
         return normalize_amount(raw)
 
+    kind = str(value("document_type") or "INVOICE").strip().upper()
+    if kind not in {"INVOICE", "CREDIT_NOTE", "DEBIT_NOTE"}:
+        raise ValidationError(f"Unsupported document type: {kind}")
     invoice = Invoice(
+        document_type=kind,
         gstin=ensure_valid_gstin(
             value("gstin")
         ),
@@ -216,6 +220,11 @@ def _create_invoice(
 
         total_amount=amount("total_amount"),
     )
+    amounts = (invoice.taxable_value, invoice.cgst, invoice.sgst, invoice.igst, invoice.cess, invoice.total_amount)
+    if kind == "CREDIT_NOTE" and any(x > 0 for x in amounts):
+        raise ValidationError("Credit note amounts must be non-positive")
+    if kind != "CREDIT_NOTE" and any(x < 0 for x in amounts):
+        raise ValidationError("Invoice/debit note amounts must be non-negative")
     if not amounts_equal(invoice.total_amount, invoice.expected_total()):
         raise ValidationError("Invoice total does not equal taxable value plus taxes")
     return invoice
