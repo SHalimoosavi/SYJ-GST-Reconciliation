@@ -214,6 +214,7 @@ def load_gstr2b_json(path: str | Path, *, expected_recipient_gstin: str | None =
             )]
     if not result.invoices:
         raise ValueError("No supported GSTR-2B documents were imported.")
+    book.close()
     return result, metadata
 
 
@@ -286,7 +287,7 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                     result.skipped_rows += 1
                     result.rejected_rows.append(RejectedRow(str(source), ws.title, row_no, str(exc)))
     finally:
-        book.close()
+        pass
     if not result.invoices:
         raise ValueError("No GSTR-2B document table with recognised headers was found in the Excel workbook.")
     recipient = ""
