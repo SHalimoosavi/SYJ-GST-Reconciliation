@@ -1,41 +1,23 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SYJ GST Reconciliation — sample preview</title>
+<title>SYJ GST Reconciliation</title>
 <style>
-body{font:16px system-ui;background:#101b2c;color:#f5f7fa;max-width:900px;margin:3rem auto;padding:1rem}
-button{background:#e5b85c;color:#101b2c;border:0;border-radius:8px;padding:.8rem 1.2rem;font:inherit;cursor:pointer}
-button:disabled{opacity:.6}pre{white-space:pre-wrap;background:#1c2b40;padding:1rem;border-radius:8px}
-</style>
+body{font:16px system-ui;background:#101b2c;color:#f5f7fa;max-width:1000px;margin:2rem auto;padding:1rem}
+button{background:#e5b85c;color:#101b2c;border:0;border-radius:8px;padding:.7rem 1rem;font:inherit;cursor:pointer;margin:.3rem}
+button:disabled{opacity:.5}label{display:block;margin:.7rem 0}input{display:block}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem}
+article{background:#1c2b40;padding:1rem;border-radius:8px}article strong{display:block;font-size:1.5rem;color:#e5b85c}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #42536b;padding:.6rem}
+</style></head><body>
 <h1>SYJ GST Reconciliation</h1>
-<p>Browser sample preview. Synthetic data only; not a tax determination. No real files are imported.</p>
-<button id="sample">Try sample data</button>
-<p id="status" role="status">Ready. First run downloads the Python runtime from jsDelivr.</p>
-<pre id="result" aria-live="polite"></pre>
-<script>
-let worker;
-const button=document.getElementById("sample");
-const status=document.getElementById("status");
-button.addEventListener("click",()=>{
- button.disabled=true;
- status.textContent="Loading Python runtime in worker…";
- try {
-  if(!worker){
-   worker=new Worker("worker.js");
-   worker.onmessage=({data})=>{
-    status.textContent=data.error ? "Sample failed: "+data.error : "Synthetic sample completed.";
-    document.getElementById("result").textContent=data.result || "";
-    button.disabled=false;
-   };
-   worker.onerror=()=>{
-    status.textContent="Worker failed. Serve this artifact over localhost and check network access.";
-    button.disabled=false;
-    worker.terminate();worker=null;
-   };
-  }
-  worker.postMessage("sample");
- }catch(e){status.textContent=String(e);button.disabled=false;}
-});
-</script>
-</html>
+<p>Preview — files are processed in your browser. Runtime downloads from jsDelivr. Real-file compatibility is unverified; review results before tax use.</p>
+<label>Supplier workbook (.xlsx)<input id="supplier" type="file" accept=".xlsx"></label>
+<label>Purchase workbook (.xlsx)<input id="purchase" type="file" accept=".xlsx"></label>
+<button id="sample">Try sample data</button><button id="compare">Compare files</button>
+<button id="download" disabled>Download Excel</button>
+<p id="status" role="status">Ready.</p>
+<section id="output" hidden><h2>Reconciliation KPIs</h2><div id="cards"></div>
+<h2>Mismatch and unmatched invoices</h2>
+<table><thead><tr><th>Invoice</th><th>GSTIN</th><th>Status</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></section>
+<script src="app.js"></script></body></html>
