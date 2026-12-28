@@ -13,32 +13,29 @@ button:disabled{opacity:.6}pre{white-space:pre-wrap;background:#1c2b40;padding:1
 <button id="sample">Try sample data</button>
 <p id="status" role="status">Ready. First run downloads the Python runtime from jsDelivr.</p>
 <pre id="result" aria-live="polite"></pre>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script>
-let runtime;
+let worker;
 const button=document.getElementById("sample");
-button.addEventListener("click",async()=>{
+const status=document.getElementById("status");
+button.addEventListener("click",()=>{
  button.disabled=true;
- const status=document.getElementById("status");
- try{
-  status.textContent="Loading Python runtime…";
-  if(!runtime) runtime=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});
-  const result=runtime.runPython(`
-import json
-supplier = {"INV001": 118, "INV002": 236}
-purchase = {"INV001": 118, "INV003": 354}
-shared = supplier.keys() & purchase.keys()
-json.dumps({
- "matched": sorted(k for k in shared if supplier[k] == purchase[k]),
- "amount_mismatch": sorted(k for k in shared if supplier[k] != purchase[k]),
- "supplier_only": sorted(supplier.keys() - purchase.keys()),
- "purchase_only": sorted(purchase.keys() - supplier.keys())
-}, indent=2)
-`);
-  document.getElementById("result").textContent=result;
-  status.textContent="Synthetic sample completed.";
- }catch(e){status.textContent="Could not load or run Python: "+String(e);}
- finally{button.disabled=false;}
+ status.textContent="Loading Python runtime in worker…";
+ try {
+  if(!worker){
+   worker=new Worker("worker.js");
+   worker.onmessage=({data})=>{
+    status.textContent=data.error ? "Sample failed: "+data.error : "Synthetic sample completed.";
+    document.getElementById("result").textContent=data.result || "";
+    button.disabled=false;
+   };
+   worker.onerror=()=>{
+    status.textContent="Worker failed. Serve this artifact over localhost and check network access.";
+    button.disabled=false;
+    worker.terminate();worker=null;
+   };
+  }
+  worker.postMessage("sample");
+ }catch(e){status.textContent=String(e);button.disabled=false;}
 });
 </script>
 </html>
