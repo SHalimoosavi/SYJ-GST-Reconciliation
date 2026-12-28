@@ -257,6 +257,7 @@ def export_report(
     supplier_file: str | Path,
     purchase_file: str | Path,
     output_file: str | Path | None = None,
+    rejected_rows=(),
 ) -> Path:
     """
     Generate the complete reconciliation workbook.
@@ -319,6 +320,13 @@ def export_report(
         context,
     )
 
+    ledger = workbook.create_sheet('Rejected Rows')
+    ledger.append(['File', 'Worksheet', 'Row', 'Reason'])
+    for item in rejected_rows:
+        ledger.append([item.file, item.worksheet, item.row, item.reason])
+        for cell in ledger[ledger.max_row]:
+            if isinstance(cell.value, str):
+                cell.data_type = 's'
     workbook.save(
         report_path,
     )
