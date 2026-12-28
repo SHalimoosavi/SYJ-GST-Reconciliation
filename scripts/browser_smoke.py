@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
     wb = Workbook()
     ws = wb.active
     ws.append(["GSTIN", "Invoice No", "Invoice Date", "Taxable Value", "CGST", "SGST", "IGST", "CESS", "Total Amount"])
-    ws.append(["27AAPFU0939F1ZV", "G2B-1", "01/04/2026", 100, 9, 9, 0, 0, 118])
+    ws.append(["27AAPFU0939F1ZV", "G2B-1", "01/04/2026", 100, 8, 8, 0, 0, 116])
     wb.save(purchase)
     wb.close()
     gstr_cli_report = tmp_path / "gstr-cli.xlsx"
@@ -109,6 +109,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert "9.00" in risk, risk
             unavailable = gstr_page.locator('[data-metric="Unavailable ITC (source marked unavailable)"] strong').inner_text()
             assert "18.00" in unavailable, unavailable
+            unavailable_row = gstr_page.locator("#rows tr").filter(has_text="G2B-1")
+            assert unavailable_row.locator("td").nth(5).inner_text() == "unavailable"
             gstr_page.close()
 
             # Exercise the browser's explicit GSTR-2B Excel selector and importer.
