@@ -7,10 +7,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "syj-gst-reconciliation"
-version = "1.1.0"
+dynamic = ["version"]
 description = "GST invoice reconciliation tool in active development."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 
@@ -36,8 +36,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Topic :: Office/Business :: Financial :: Accounting",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
@@ -93,3 +91,6 @@ python_files = [
 addopts = [
     "-v",
 ]
+
+[tool.setuptools.dynamic]
+version = {attr = "config.constants.VERSION"}
