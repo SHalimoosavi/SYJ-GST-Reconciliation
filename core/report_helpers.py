@@ -420,5 +420,20 @@ __all__ = [
     "apply_common_layout",
     "autosize_and_finalize",
     "finalize_workbook",
-    "create_metadata",
+    "create_metadata",\n    "sanitize_workbook_strings",
 ]
+
+
+def sanitize_workbook_strings(workbook) -> None:
+    """Force every string cell to OOXML text, never a formula.
+
+    openpyxl interprets strings beginning with '=' as formulas on assignment.
+    Setting the cell data type to 's' preserves the exact user value while
+    ensuring it is serialized as text. Run once over the completed workbook
+    so every worksheet and every writer is covered.
+    """
+    for worksheet in workbook.worksheets:
+        for row in worksheet.iter_rows():
+            for cell in row:
+                if isinstance(cell.value, str):
+                    cell.data_type = "s"

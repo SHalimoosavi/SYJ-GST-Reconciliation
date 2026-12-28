@@ -33,7 +33,7 @@ from core.report_errors import (
     create_errors_report,
 )
 from core.report_helpers import (
-    finalize_workbook,
+    finalize_workbook,\n    sanitize_workbook_strings,
 )
 from core.report_reconciliation import (
     create_reconciliation,
@@ -329,8 +329,7 @@ def export_report(
         for cell in ledger[ledger.max_row]:
             if isinstance(cell.value, str):
                 cell.data_type = 's'
-    try:
-        # Exclusive creation prevents an existing report from being replaced
+    sanitize_workbook_strings(workbook)\n    try:\n        # Exclusive creation prevents an existing report from being replaced
         # unless the caller explicitly opts in.
         with report_path.open("wb" if overwrite else "xb") as output:
             workbook.save(output)
