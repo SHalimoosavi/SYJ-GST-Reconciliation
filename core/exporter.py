@@ -331,7 +331,8 @@ def export_report(
             if isinstance(cell.value, str):
                 cell.data_type = 's'
     sanitize_workbook_strings(workbook)
-    try:\n        # Exclusive creation prevents an existing report from being replaced
+    try:
+        # Exclusive creation prevents an existing report from being replaced
         # unless the caller explicitly opts in.
         with report_path.open("wb" if overwrite else "xb") as output:
             workbook.save(output)
