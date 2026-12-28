@@ -157,6 +157,7 @@ def run_reconciliation(
         supplier_file=supplier_file,
         purchase_file=purchase_file,
         output_file=output_file,
+        rejected_rows=supplier_result.rejected_rows + purchase_result.rejected_rows,
     )
 
     return PipelineResult(
