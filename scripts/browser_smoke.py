@@ -77,17 +77,21 @@ with tempfile.TemporaryDirectory() as tmp:
             assert "Dashboard" in wb.sheetnames
             wb.close()
 
-            # Browser JSON import, metadata checks and ITC-risk estimate parity.
-            page.set_input_files("#supplier", str(gstr_json))
-            page.set_input_files("#purchase", str(purchase))
-            page.fill("#recipient", "29ABCDE1234F1ZW")
-            page.fill("#period", "042026")
-            page.click("#compare")
-            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
-            assert page.locator("#status").inner_text().startswith("Completed"), page.locator("#status").inner_text()
-            assert page.locator('[data-metric="Supplier only"] strong').inner_text() == "1"
-            risk = page.locator('[data-metric="Estimated ITC at risk (reconciliation estimate)"] strong').inner_text()
+            # Use a fresh browser context for the GSTR-2B upload so the
+            # completion assertion cannot observe a previous sample result.
+            gstr_page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+            gstr_page.goto(f"http://127.0.0.1:{server.server_port}/")
+            gstr_page.set_input_files("#supplier", str(gstr_json))
+            gstr_page.set_input_files("#purchase", str(purchase))
+            gstr_page.fill("#recipient", "29ABCDE1234F1ZW")
+            gstr_page.fill("#period", "042026")
+            gstr_page.click("#compare")
+            gstr_page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
+            assert gstr_page.locator("#status").inner_text().startswith("Completed"), gstr_page.locator("#status").inner_text()
+            assert gstr_page.locator('[data-metric="Supplier only"] strong').inner_text() == "1"
+            risk = gstr_page.locator('[data-metric="Estimated ITC at risk (reconciliation estimate)"] strong').inner_text()
             assert "9.00" in risk, risk
+            gstr_page.close()
 
             mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
             mobile.goto(f"http://127.0.0.1:{server.server_port}/")
