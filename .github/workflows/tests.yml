@@ -59,7 +59,7 @@ jobs:
       - name: Generate synthetic sample reconciliation
         run: |
           python samples/create_samples.py
-          python main.py samples/supplier_sample.xlsx samples/purchase_sample.xlsx --output sample-report.xlsx
+          python main.py compare samples/supplier_sample.xlsx samples/purchase_sample.xlsx --output sample-report.xlsx
           test -s sample-report.xlsx
 
       - name: Upload synthetic reconciliation report
