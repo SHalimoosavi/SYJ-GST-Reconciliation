@@ -50,10 +50,7 @@ def _invoice_key(
     Build unique invoice key.
     """
 
-    return (
-        f"{invoice.gstin}|"
-        f"{invoice.invoice_number}"
-    )
+    return invoice.invoice_key()
 
 
 def _build_lookup(
