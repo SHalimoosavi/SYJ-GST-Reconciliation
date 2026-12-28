@@ -54,6 +54,12 @@ class ReconciliationStatistics:
     # Populated only for GSTR-2B source reconciliations.
     estimated_itc_at_risk: float | None = None
 
+    # Tax amounts on source rows explicitly marked itcavl=N.
+    unavailable_itc: float | None = None
+
+    # Absolute tax amount on GSTR-2B credit notes, disclosed separately.
+    credit_note_exposure: float | None = None
+
 
 # ============================================================================
 # PRIVATE HELPERS
