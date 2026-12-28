@@ -1,10 +1,4 @@
-"""GSTR-2B document importer. Support is unverified with real GSTN files.
-
-The adapter supports a deliberately narrow GSTN-shaped JSON subset (B2B,
-B2BA, CDNR and CDNRA) plus tabular Excel sheets with recognised headers.
-Unknown non-empty JSON tables fail closed; raw IMS state is preserved, never
-inferred. Real GSTN exports must be validated before production use.
-"""
+"""GSTR-2B document importer; support remains unverified with real GSTN files."""
 from __future__ import annotations
 
 import json
@@ -63,27 +57,73 @@ def _decimal(value: object) -> Decimal:
     return normalize_amount(value)
 
 
+def _required_decimal(value: object, field: str) -> Decimal:
+    if value is None or value == "":
+        raise ValueError(f"required value field '{field}' is missing")
+    try:
+        return normalize_amount(value)
+    except Exception as exc:
+        raise ValueError(f"invalid numeric value for required field '{field}': {value!r}") from exc
+
+
+def _first_present(mapping: dict, *keys: str):
+    for key in keys:
+        if key in mapping and mapping[key] is not None and mapping[key] != "":
+            return mapping[key]
+    return None
+
+
 def _taxes(document: dict) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal]:
-    totals = {key: Decimal("0") for key in ("txval", "camt", "samt", "iamt", "csamt")}
-    items = document.get("itms") or []
+    """Read each tax head explicitly; absent fields are not treated as zero."""
+    totals = {key: Decimal("0") for key in ("txval", "cgst", "sgst", "igst", "cess")}
+    items = document.get("itms")
     if isinstance(items, list) and items:
-        for item in items:
+        for item_index, item in enumerate(items, 1):
             detail = item.get("itm_det", item) if isinstance(item, dict) else {}
-            for key in totals:
-                totals[key] += _decimal(detail.get(key))
+            if not isinstance(detail, dict):
+                raise ValueError(f"item {item_index} tax detail is invalid")
+            aliases = {
+                "txval": ("txval",),
+                "cgst": ("cgst", "camt"),
+                "sgst": ("sgst", "samt"),
+                "igst": ("igst", "iamt"),
+                "cess": ("cess", "csamt"),
+            }
+            for field, keys in aliases.items():
+                value = _first_present(detail, *keys)
+                totals[field] += _required_decimal(value, field)
     else:
-        for key in totals:
-            totals[key] = _decimal(document.get(key))
-    return totals["txval"], totals["camt"], totals["samt"], totals["iamt"], totals["csamt"]
+        aliases = {
+            "txval": ("txval",),
+            "cgst": ("cgst", "camt"),
+            "sgst": ("sgst", "samt"),
+            "igst": ("igst", "iamt"),
+            "cess": ("cess", "csamt"),
+        }
+        for field, keys in aliases.items():
+            totals[field] = _required_decimal(_first_present(document, *keys), field)
+    return totals["txval"], totals["cgst"], totals["sgst"], totals["igst"], totals["cess"]
+
+
+def _itc_availability(document: dict) -> str:
+    raw = str(document.get("itcavl") or "").strip().upper()
+    if raw == "Y":
+        return "available"
+    if raw == "N":
+        return "unavailable"
+    return "not supplied by source"
 
 
 def _invoice(supplier: dict, document: dict, table: str, note: bool = False) -> Invoice:
+    if not isinstance(document, dict):
+        raise ValueError(f"{table}: document row is not an object")
     gstin = ensure_valid_gstin(supplier.get("ctin") or supplier.get("gstin"))
-    number = document.get("inum") or document.get("nt_num") or document.get("ntnum") or document.get("invoice_number")
-    date_value = document.get("idt") or document.get("nt_dt") or document.get("ntdt") or document.get("invoice_date")
+    number = _first_present(document, "inum", "nt_num", "ntnum", "invoice_number")
+    date_value = _first_present(document, "dt", "idt", "nt_dt", "ntdt", "invoice_date")
     if not number or not date_value:
         raise ValueError(f"{table}: document number/date missing")
     taxable, cgst, sgst, igst, cess = _taxes(document)
+    total_amount = _required_decimal(document.get("val"), "val")
     doc_kind = "INVOICE"
     sign = Decimal("1")
     if note:
@@ -102,10 +142,11 @@ def _invoice(supplier: dict, document: dict, table: str, note: bool = False) -> 
         invoice_date=parse_invoice_date(date_value),
         taxable_value=taxable * sign,
         cgst=cgst * sign, sgst=sgst * sign, igst=igst * sign, cess=cess * sign,
-        total_amount=(_decimal(document.get("val")) if document.get("val") not in (None, "") else taxable + cgst + sgst + igst + cess) * sign,
+        total_amount=total_amount * sign,
         document_type=doc_kind,
         source=f"GSTR-2B:{table}",
         ims_status=str(ims),
+        itc_availability=_itc_availability(document),
         original_invoice_number=str(original_number),
         original_invoice_date=str(original_date),
         amendment_table=table if table in {"b2ba", "cdnra"} else "",
@@ -124,15 +165,19 @@ def load_gstr2b_json(path: str | Path, *, expected_recipient_gstin: str | None =
     data = payload.get("data")
     if not isinstance(data, dict):
         raise ValueError("GSTR-2B JSON is missing its data object")
-    metadata = _check_metadata(payload.get("gstin") or payload.get("recipient_gstin") or "",
-                               payload.get("rtnprd") or payload.get("fp") or payload.get("period") or "",
-                               expected_recipient_gstin, expected_period)
+    metadata = _check_metadata(
+        payload.get("gstin") or data.get("gstin") or payload.get("recipient_gstin") or "",
+        payload.get("rtnprd") or data.get("rtnprd") or payload.get("fp") or data.get("fp") or payload.get("period") or data.get("period") or "",
+        expected_recipient_gstin, expected_period,
+    )
     tables = data.get("docdata") if isinstance(data.get("docdata"), dict) else data
     supported = {"b2b": (False, "inv"), "b2ba": (False, "inv"),
                   "cdnr": (True, "nt"), "cdnra": (True, "nt")}
     result = LoadResult()
     pending_amendments: list[Invoice] = []
     for table, rows in tables.items():
+        if table in {"gstin", "rtnprd", "fp", "period"}:
+            continue
         if not isinstance(rows, list):
             if rows in (None, {}, ""):
                 continue
@@ -160,8 +205,6 @@ def load_gstr2b_json(path: str | Path, *, expected_recipient_gstin: str | None =
                     result.total_rows += 1
                     result.skipped_rows += 1
                     result.rejected_rows.append(RejectedRow(str(source), table, result.total_rows, str(exc)))
-    # Amendments supersede the matching original document by supplier, type
-    # and original number. The amended record remains separately traceable.
     for amendment in pending_amendments:
         if amendment.original_invoice_number:
             result.invoices = [item for item in result.invoices if not (
@@ -187,6 +230,7 @@ _EXCEL_ALIASES = {
     "total amount": "total_amount", "ims status": "ims_status",
     "status": "ims_status", "original invoice number": "original_invoice_number",
     "original invoice date": "original_invoice_date", "document type": "document_type",
+    "itc availability": "itc_availability",
 }
 
 
@@ -202,7 +246,7 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
             for row_no, row in enumerate(ws.iter_rows(min_row=1, max_row=min(ws.max_row, 25), values_only=True), 1):
                 normalized = {str(v).strip().lower(): i for i, v in enumerate(row) if v is not None}
                 candidate = {key: _EXCEL_ALIASES[key] for key in normalized if key in _EXCEL_ALIASES}
-                if {"gstin", "invoice_number", "invoice_date", "taxable_value"}.issubset(set(candidate.values())):
+                if {"gstin", "invoice_number", "invoice_date", "taxable_value", "cgst", "sgst", "igst", "cess", "total_amount"}.issubset(set(candidate.values())):
                     header_row, mapping = row_no, {canonical: normalized[raw] for raw, canonical in candidate.items()}
                     break
             if header_row is None:
@@ -213,18 +257,25 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                 result.total_rows += 1
                 try:
                     get = lambda key, default=None: row[mapping[key]] if key in mapping and mapping[key] < len(row) else default
+                    required = ("gstin", "invoice_number", "invoice_date", "taxable_value", "cgst", "sgst", "igst", "cess", "total_amount")
+                    missing = [key for key in required if get(key) is None or get(key) == ""]
+                    if missing:
+                        raise ValueError("required fields missing: " + ", ".join(missing))
                     kind = str(get("document_type", "INVOICE") or "INVOICE").upper()
                     invoice = Invoice(
                         gstin=ensure_valid_gstin(get("gstin")),
                         invoice_number=str(get("invoice_number")).strip(),
                         invoice_date=parse_invoice_date(get("invoice_date")),
-                        taxable_value=_decimal(get("taxable_value")),
-                        cgst=_decimal(get("cgst")), sgst=_decimal(get("sgst")),
-                        igst=_decimal(get("igst")), cess=_decimal(get("cess")),
-                        total_amount=_decimal(get("total_amount")) if get("total_amount") not in (None, "") else sum((_decimal(get(k)) for k in ("taxable_value","cgst","sgst","igst","cess")), Decimal("0")),
+                        taxable_value=_required_decimal(get("taxable_value"), "taxable_value"),
+                        cgst=_required_decimal(get("cgst"), "cgst"),
+                        sgst=_required_decimal(get("sgst"), "sgst"),
+                        igst=_required_decimal(get("igst"), "igst"),
+                        cess=_required_decimal(get("cess"), "cess"),
+                        total_amount=_required_decimal(get("total_amount"), "total_amount"),
                         document_type=kind,
                         source=f"GSTR-2B:{ws.title}",
                         ims_status=str(get("ims_status", "Not supplied by source") or "Not supplied by source"),
+                        itc_availability=str(get("itc_availability", "not supplied by source") or "not supplied by source").lower(),
                         original_invoice_number=str(get("original_invoice_number", "") or ""),
                         original_invoice_date=str(get("original_invoice_date", "") or ""),
                         amendment_table=ws.title if "amend" in ws.title.lower() else "",
@@ -235,7 +286,7 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                     result.skipped_rows += 1
                     result.rejected_rows.append(RejectedRow(str(source), ws.title, row_no, str(exc)))
     finally:
-        pass
+        book.close()
     if not result.invoices:
         raise ValueError("No GSTR-2B document table with recognised headers was found in the Excel workbook.")
     recipient = ""
@@ -261,5 +312,4 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
             and item.document_type == amendment.document_type
             and item.invoice_number.upper() == amendment.original_invoice_number.upper()
         )]
-    book.close()
     return result, metadata
