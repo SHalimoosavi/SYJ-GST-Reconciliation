@@ -65,6 +65,8 @@ def run_reconciliation(
     supplier_file: str | Path,
     purchase_file: str | Path,
     output_file: str | Path | None = None,
+    *,
+    overwrite: bool = False,
 ) -> PipelineResult:
     """
     Execute the complete reconciliation workflow.
@@ -157,6 +159,7 @@ def run_reconciliation(
         supplier_file=supplier_file,
         purchase_file=purchase_file,
         output_file=output_file,
+        overwrite=overwrite,
         rejected_rows=supplier_result.rejected_rows + purchase_result.rejected_rows,
     )
 
