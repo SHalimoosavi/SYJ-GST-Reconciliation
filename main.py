@@ -137,7 +137,9 @@ def compare(
                     f"Mismatches        : {stats.mismatches}",
                     f"Supplier Only     : {stats.supplier_only}",
                     f"Purchase Only     : {stats.purchase_only}",
-                    f"Match %           : {stats.match_percentage}",
+                    f"Pair accuracy %   : {stats.match_percentage}",
+                    f"Supplier coverage : {stats.supplier_match_rate}%",
+                    f"Purchase coverage : {stats.purchase_match_rate}%",
                 ]
             ),
             title="Summary",
