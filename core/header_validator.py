@@ -116,13 +116,15 @@ class HeaderValidationResult:
         default_factory=list,
     )
 
+    duplicate_columns: list[str] = field(default_factory=list)
+
     unknown_columns: list[str] = field(
         default_factory=list,
     )
 
     @property
     def is_valid(self) -> bool:
-        return len(self.missing_columns) == 0
+        return not self.missing_columns and not self.duplicate_columns
 
 # ============================================================================
 # NORMALIZATION
@@ -226,6 +228,8 @@ def validate_headers(
             result.normalized_headers[
                 canonical
             ] = index
+        else:
+            result.duplicate_columns.append(canonical)
 
     for column in sorted(
         REQUIRED_COLUMNS
