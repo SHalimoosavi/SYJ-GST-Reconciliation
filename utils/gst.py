@@ -117,7 +117,14 @@ def is_valid_gstin(gstin: object) -> bool:
     if extract_state_code(gstin) not in VALID_STATE_CODES:
         return False
 
-    return True
+    alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    factor = 2
+    total = 0
+    for char in reversed(gstin[:14]):
+        product = alphabet.index(char) * factor
+        total += product // 36 + product % 36
+        factor = 3 - factor
+    return gstin[14] == alphabet[(36 - total % 36) % 36]
 
 
 def ensure_valid_gstin(gstin: object) -> str:
