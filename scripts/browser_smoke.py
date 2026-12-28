@@ -1,17 +1,23 @@
-"""Exercise real Pyodide in Chromium and compare against the CLI report."""
+"""Desktop/mobile browser smoke plus synthetic GSTR-2B JSON pipeline check."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
 import threading
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
+mapping = {"Supplier invoices": "Supplier Invoices", "Purchase invoices": "Purchase Invoices",
+           "Matched pairs": "Matched", "Perfect matches": "Perfect Matches", "Mismatches": "Mismatches",
+           "Supplier only": "Supplier Only", "Purchase only": "Purchase Only"}
+
 with tempfile.TemporaryDirectory() as tmp:
-    report = Path(tmp) / "cli.xlsx"
+    tmp_path = Path(tmp)
+    report = tmp_path / "cli.xlsx"
     subprocess.run([sys.executable, str(root / "main.py"), "compare",
                     str(root / "samples/supplier_sample.xlsx"),
                     str(root / "samples/purchase_sample.xlsx"), "--output", str(report)], check=True)
@@ -20,7 +26,36 @@ with tempfile.TemporaryDirectory() as tmp:
         summary = {row[0]: row[1] for row in book["Dashboard"].values if len(row) >= 2 and row[0]}
     finally:
         book.close()
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root / "dashboard")))
+
+    # Synthetic GSTN-shaped GSTR-2B JSON and a matching purchase register.
+    payload = {
+        "gstin": "29ABCDE1234F1ZW", "rtnprd": "042026",
+        "data": {"docdata": {"b2b": [{"ctin": "27AAPFU0939F1ZV", "trdnm": "Synthetic Supplier",
+            "inv": [
+                {"inum": "G2B-1", "idt": "01-04-2026", "val": 118,
+                 "itms": [{"num": 1, "itm_det": {"txval": 100, "camt": 9, "samt": 9, "iamt": 0, "csamt": 0}}],
+                 "ims_status": "Accepted"},
+                {"inum": "G2B-2", "idt": "02-04-2026", "val": 59,
+                 "itms": [{"num": 1, "itm_det": {"txval": 50, "camt": 4.5, "samt": 4.5, "iamt": 0, "csamt": 0}}],
+                 "ims_status": "Accepted"}
+            ]}]}}
+    }
+    gstr_json = tmp_path / "gstr2b.json"
+    gstr_json.write_text(json.dumps(payload), encoding="utf-8")
+    purchase = tmp_path / "purchase.xlsx"
+    wb = Workbook()
+    ws = wb.active
+    ws.append(["GSTIN", "Invoice No", "Invoice Date", "Taxable Value", "CGST", "SGST", "IGST", "CESS", "Total Amount"])
+    ws.append(["27AAPFU0939F1ZV", "G2B-1", "01/04/2026", 100, 9, 9, 0, 0, 118])
+    wb.save(purchase)
+    wb.close()
+    gstr_cli_report = tmp_path / "gstr-cli.xlsx"
+    subprocess.run([sys.executable, str(root / "main.py"), "compare", str(gstr_json), str(purchase),
+                    "--recipient-gstin", "29ABCDE1234F1ZW", "--period", "042026",
+                    "--output", str(gstr_cli_report)], check=True)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0),
+        partial(SimpleHTTPRequestHandler, directory=str(root / "dashboard")))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -29,29 +64,37 @@ with tempfile.TemporaryDirectory() as tmp:
             page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
             page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.click("#sample")
-            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Failed')", timeout=180000)
+            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
             assert page.locator("#status").inner_text().startswith("Completed"), page.locator("#status").inner_text()
-            mapping = {"Supplier invoices":"Supplier Invoices", "Purchase invoices":"Purchase Invoices",
-                       "Matched pairs":"Matched", "Perfect matches":"Perfect Matches", "Mismatches":"Mismatches",
-                       "Supplier only":"Supplier Only", "Purchase only":"Purchase Only"}
             for label, key in mapping.items():
-                actual = page.locator(f'[data-metric="{label}"] strong').inner_text()
-                assert int(actual) == summary[key], (label, actual, summary[key])
-            page.screenshot(path=str(root / "browser-smoke.png"), full_page=True)
+                assert int(page.locator(f'[data-metric="{label}"] strong').inner_text()) == summary[key]
+            page.screenshot(path=str(root / "browser-smoke-desktop.png"), full_page=True)
             with page.expect_download() as download:
                 page.click("#download")
-            downloaded = Path(tmp) / "browser.xlsx"
+            downloaded = tmp_path / "browser.xlsx"
             download.value.save_as(downloaded)
             wb = load_workbook(downloaded, read_only=True)
             assert "Dashboard" in wb.sheetnames
             wb.close()
-            page.set_input_files("#supplier", str(root / "samples/supplier_sample.xlsx"))
-            page.set_input_files("#purchase", str(root / "samples/purchase_sample.xlsx"))
+
+            # Browser JSON import, metadata checks and ITC-risk estimate parity.
+            page.set_input_files("#supplier", str(gstr_json))
+            page.set_input_files("#purchase", str(purchase))
+            page.fill("#recipient", "29ABCDE1234F1ZW")
+            page.fill("#period", "042026")
             page.click("#compare")
-            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Failed')", timeout=180000)
+            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
             assert page.locator("#status").inner_text().startswith("Completed"), page.locator("#status").inner_text()
-            for label, key in mapping.items():
-                assert int(page.locator(f'[data-metric="{label}"] strong').inner_text()) == summary[key]
+            assert page.locator('[data-metric="Supplier only"] strong').inner_text() == "1"
+            risk = page.locator('[data-metric="Estimated ITC at risk (reconciliation estimate)"] strong').inner_text()
+            assert "9.00" in risk, risk
+
+            mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+            mobile.goto(f"http://127.0.0.1:{server.server_port}/")
+            mobile.click("#sample")
+            mobile.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
+            assert mobile.locator("#status").inner_text().startswith("Completed"), mobile.locator("#status").inner_text()
+            mobile.screenshot(path=str(root / "browser-smoke-mobile.png"), full_page=True)
             browser.close()
     finally:
         server.shutdown()

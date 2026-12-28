@@ -87,7 +87,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: browser-smoke-screenshot
-          path: browser-smoke.png
+          path: |
+            browser-smoke-desktop.png
+            browser-smoke-mobile.png
           if-no-files-found: error
 
       - name: Upload browser dashboard preview (not deployed)
