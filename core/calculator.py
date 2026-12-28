@@ -46,6 +46,11 @@ class ReconciliationStatistics:
 
     mismatch_percentage: float = 0.0
 
+    # Coverage among unique valid purchase invoices, not pair accuracy.
+    purchase_match_rate: float = 0.0
+
+    supplier_match_rate: float = 0.0
+
 
 # ============================================================================
 # PRIVATE HELPERS
@@ -153,6 +158,10 @@ def calculate_statistics(
     _calculate_percentages(
         statistics
     )
+    if statistics.purchase_total:
+        statistics.purchase_match_rate = round(100 * statistics.matched_total / statistics.purchase_total, 2)
+    if statistics.supplier_total:
+        statistics.supplier_match_rate = round(100 * statistics.matched_total / statistics.supplier_total, 2)
 
     return statistics
 
