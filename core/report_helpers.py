@@ -420,7 +420,8 @@ __all__ = [
     "apply_common_layout",
     "autosize_and_finalize",
     "finalize_workbook",
-    "create_metadata",\n    "sanitize_workbook_strings",
+    "create_metadata",
+    "sanitize_workbook_strings",
 ]
 
 
