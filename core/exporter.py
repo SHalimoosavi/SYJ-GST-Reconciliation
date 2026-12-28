@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from pathlib import Path
+from config.constants import VERSION, APP_NAME
 
 from openpyxl import Workbook
 
@@ -190,8 +191,8 @@ def build_report_context(
         purchase_file=Path(purchase_file),
         report_file=report_path,
         generated_at=datetime.now(),
-        application_name="SYJ GST Invoice Reconciliation Tool",
-        version="1.1.0",
+        application_name=APP_NAME,
+        version=VERSION,
     )
 
 
@@ -258,6 +259,7 @@ def export_report(
     purchase_file: str | Path,
     output_file: str | Path | None = None,
     rejected_rows=(),
+    overwrite: bool = False,
 ) -> Path:
     """
     Generate the complete reconciliation workbook.
@@ -327,11 +329,13 @@ def export_report(
         for cell in ledger[ledger.max_row]:
             if isinstance(cell.value, str):
                 cell.data_type = 's'
-    workbook.save(
-        report_path,
-    )
-
-    workbook.close()
+    try:
+        # Exclusive creation prevents an existing report from being replaced
+        # unless the caller explicitly opts in.
+        with report_path.open("wb" if overwrite else "xb") as output:
+            workbook.save(output)
+    finally:
+        workbook.close()
 
     return report_path
 
