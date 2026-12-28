@@ -37,7 +37,7 @@ def _invoice() -> Invoice:
     """
 
     return Invoice(
-        gstin="29ABCDE1234F1Z5",
+        gstin="29ABCDE1234F1ZW",
         invoice_number="INV001",
         invoice_date="2026-04-01",
         taxable_value=Decimal("1000.00"),

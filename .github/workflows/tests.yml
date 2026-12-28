@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - "3.13"
+          - "3.11"
 
     steps:
 
@@ -36,11 +36,14 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Syntax Check
         run: |
           find . -name "*.py" -print0 | xargs -0 -n1 python -m py_compile
+
+      - name: Generate checksum-valid synthetic fixtures
+        run: python samples/create_samples.py
 
       - name: Run Test Suite
         run: |
@@ -55,3 +58,43 @@ jobs:
         with:
           name: coverage-report
           path: coverage.xml
+
+      - name: Generate synthetic sample reconciliation
+        run: |
+          python samples/create_samples.py
+          python main.py compare samples/supplier_sample.xlsx samples/purchase_sample.xlsx --output sample-report.xlsx
+          test -s sample-report.xlsx
+
+      - name: Upload synthetic reconciliation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-reconciliation-report
+          path: sample-report.xlsx
+          if-no-files-found: error
+
+      - name: Build browser engine bundle
+        run: python scripts/build_dashboard.py
+
+      - name: Install browser smoke dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Browser smoke and CLI parity
+        run: python scripts/browser_smoke.py
+
+      - name: Upload browser screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-smoke-screenshot
+          path: |
+            browser-smoke-desktop.png
+            browser-smoke-mobile.png
+          if-no-files-found: error
+
+      - name: Upload browser dashboard preview (not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyodide-dashboard-preview
+          path: dashboard/
+          if-no-files-found: error

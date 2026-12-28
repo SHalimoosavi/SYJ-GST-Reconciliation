@@ -26,6 +26,7 @@ from openpyxl.worksheet.worksheet import Worksheet
 from config.settings import settings
 
 from core.exceptions import (
+    ValidationError,
     EmptyWorksheetError,
     WorkbookLoadError,
     WorksheetNotFoundError,
@@ -36,14 +37,15 @@ from core.header_validator import (
 )
 
 from core.logger import logger
+from core.validator import validate_invoice
 
 from models.invoice import Invoice
-from models.load_result import LoadResult
+from models.load_result import LoadResult, RejectedRow
 
 from utils.files import ensure_readable
 from utils.gst import ensure_valid_gstin
 from utils.dates import parse_invoice_date
-from utils.numbers import normalize_amount
+from utils.numbers import normalize_amount, amounts_equal
 
 # ============================================================================
 # PRIVATE HELPERS
@@ -132,6 +134,9 @@ def _read_headers(
         list(row)
     )
 
+    if validation.duplicate_columns:
+        raise ValueError(f"Duplicate columns: {', '.join(validation.duplicate_columns)}")
+
     if not validation.is_valid:
 
         missing = ", ".join(
@@ -181,7 +186,20 @@ def _create_invoice(
 
         return row[index]
 
-    return Invoice(
+    def amount(column: str):
+        raw = value(column)
+        if column == "cess" and column not in header_map:
+            return normalize_amount(0)
+        if raw is None or (isinstance(raw, str) and not raw.strip()):
+            raise ValidationError(f"Missing monetary value: {column}")
+        return normalize_amount(raw)
+
+    kind = str(value("document_type") or "INVOICE").strip().upper()
+    if kind not in {"INVOICE", "CREDIT_NOTE", "DEBIT_NOTE"}:
+        raise ValidationError(f"Unsupported document type: {kind}")
+    invoice = Invoice(
+        document_type=kind,
+        supplier_name=str(value("supplier_name") or "").strip(),
         gstin=ensure_valid_gstin(
             value("gstin")
         ),
@@ -194,35 +212,32 @@ def _create_invoice(
             value("invoice_date")
         ),
 
-        taxable_value=normalize_amount(
-            value("taxable_value")
-        ),
+        taxable_value=amount("taxable_value"),
 
-        cgst=normalize_amount(
-            value("cgst")
-        ),
+        cgst=amount("cgst"),
 
-        sgst=normalize_amount(
-            value("sgst")
-        ),
+        sgst=amount("sgst"),
 
-        igst=normalize_amount(
-            value("igst")
-        ),
+        igst=amount("igst"),
 
-        cess=normalize_amount(
-            value("cess")
-        ),
+        cess=amount("cess"),
 
-        total_amount=normalize_amount(
-            value("total_amount")
-        ),
+        total_amount=amount("total_amount"),
     )
+    amounts = (invoice.taxable_value, invoice.cgst, invoice.sgst, invoice.igst, invoice.cess, invoice.total_amount)
+    if kind == "CREDIT_NOTE" and any(x > 0 for x in amounts):
+        raise ValidationError("Credit note amounts must be non-positive")
+    if kind != "CREDIT_NOTE" and any(x < 0 for x in amounts):
+        raise ValidationError("Invoice/debit note amounts must be non-negative")
+    if not amounts_equal(invoice.total_amount, invoice.expected_total()):
+        raise ValidationError("Invoice total does not equal taxable value plus taxes")
+    return invoice
 
 
 def _load_rows(
     worksheet: Worksheet,
     header_map: dict[str, int],
+    source: str = "",
 ) -> LoadResult:
     """
     Load worksheet rows into Invoice objects.
@@ -266,9 +281,10 @@ def _load_rows(
                 header_map,
             )
 
-            result.invoices.append(
-                invoice,
-            )
+            validate_invoice(invoice)
+            invoice.source = source
+            invoice.row_number = row_number
+            result.invoices.append(invoice)
 
             result.loaded_rows += 1
 
@@ -281,6 +297,7 @@ def _load_rows(
             )
 
             result.skipped_rows += 1
+            result.rejected_rows.append(RejectedRow(source, worksheet.title, row_number, str(exc)))
 
     return result
 
@@ -336,6 +353,7 @@ def load_workbook(
         result = _load_rows(
             worksheet,
             header_map,
+            str(path),
         )
 
         logger.info(

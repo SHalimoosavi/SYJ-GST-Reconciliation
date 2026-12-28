@@ -133,7 +133,7 @@ def test_real_world_perfect_reconciliation() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -141,7 +141,7 @@ def test_real_world_perfect_reconciliation() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR002",
             date="2026-04-02",
             taxable="2500.00",
@@ -152,7 +152,7 @@ def test_real_world_perfect_reconciliation() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -160,7 +160,7 @@ def test_real_world_perfect_reconciliation() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR002",
             date="2026-04-02",
             taxable="2500.00",
@@ -192,7 +192,7 @@ def test_supplier_invoice_missing() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -203,7 +203,7 @@ def test_supplier_invoice_missing() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -211,7 +211,7 @@ def test_supplier_invoice_missing() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR002",
             date="2026-04-02",
             taxable="2000.00",
@@ -244,7 +244,7 @@ def test_purchase_invoice_missing() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -252,7 +252,7 @@ def test_purchase_invoice_missing() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR002",
             date="2026-04-02",
             taxable="2500.00",
@@ -263,7 +263,7 @@ def test_purchase_invoice_missing() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR001",
             date="2026-04-01",
             taxable="1000.00",
@@ -296,7 +296,7 @@ def test_supplier_duplicate_upload() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR100",
             date="2026-04-10",
             taxable="3000.00",
@@ -304,7 +304,7 @@ def test_supplier_duplicate_upload() -> None:
             sgst="270.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR100",
             date="2026-04-10",
             taxable="3000.00",
@@ -315,7 +315,7 @@ def test_supplier_duplicate_upload() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR100",
             date="2026-04-10",
             taxable="3000.00",
@@ -347,7 +347,7 @@ def test_purchase_duplicate_entry() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR200",
             date="2026-04-20",
             taxable="1500.00",
@@ -358,7 +358,7 @@ def test_purchase_duplicate_entry() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR200",
             date="2026-04-20",
             taxable="1500.00",
@@ -366,7 +366,7 @@ def test_purchase_duplicate_entry() -> None:
             sgst="135.00",
         ),
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR200",
             date="2026-04-20",
             taxable="1500.00",
@@ -398,7 +398,7 @@ def test_multiple_vendors_month() -> None:
 
     supplier = [
         invoice(
-            gstin="29AAAAA1111A1Z5",
+            gstin="29AAAAA1111A1ZS",
             number="A001",
             date="2026-04-01",
             taxable="1000.00",
@@ -406,7 +406,7 @@ def test_multiple_vendors_month() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29BBBBB2222B1Z5",
+            gstin="29BBBBB2222B1ZD",
             number="B001",
             date="2026-04-02",
             taxable="2000.00",
@@ -414,7 +414,7 @@ def test_multiple_vendors_month() -> None:
             sgst="180.00",
         ),
         invoice(
-            gstin="29CCCCC3333C1Z5",
+            gstin="29CCCCC3333C1ZY",
             number="C001",
             date="2026-04-03",
             taxable="3000.00",
@@ -447,7 +447,7 @@ def test_taxable_value_difference() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR301",
             date="2026-04-05",
             taxable="1000.00",
@@ -458,7 +458,7 @@ def test_taxable_value_difference() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR301",
             date="2026-04-05",
             taxable="1200.00",
@@ -493,7 +493,7 @@ def test_cgst_sgst_difference() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR302",
             date="2026-04-06",
             taxable="1000.00",
@@ -504,7 +504,7 @@ def test_cgst_sgst_difference() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR302",
             date="2026-04-06",
             taxable="1000.00",
@@ -539,7 +539,7 @@ def test_invoice_date_difference() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR303",
             date="2026-04-07",
             taxable="1500.00",
@@ -550,7 +550,7 @@ def test_invoice_date_difference() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR303",
             date="2026-04-08",
             taxable="1500.00",
@@ -581,7 +581,7 @@ def test_interstate_igst_invoice() -> None:
 
     supplier = [
         invoice(
-            gstin="27ABCDE1234F1Z5",
+            gstin="27ABCDE1234F1Z0",
             number="IGST001",
             date="2026-04-10",
             taxable="5000.00",
@@ -593,7 +593,7 @@ def test_interstate_igst_invoice() -> None:
 
     purchase = [
         invoice(
-            gstin="27ABCDE1234F1Z5",
+            gstin="27ABCDE1234F1Z0",
             number="IGST001",
             date="2026-04-10",
             taxable="5000.00",
@@ -625,7 +625,7 @@ def test_rounding_difference() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR304",
             date="2026-04-11",
             taxable="999.99",
@@ -636,7 +636,7 @@ def test_rounding_difference() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="APR304",
             date="2026-04-11",
             taxable="1000.00",
@@ -669,7 +669,7 @@ def test_real_world_month_end_dataset() -> None:
 
     supplier = [
         invoice(
-            gstin="29AAAAA1111A1Z5",
+            gstin="29AAAAA1111A1ZS",
             number="INV001",
             date="2026-04-01",
             taxable="1000.00",
@@ -677,7 +677,7 @@ def test_real_world_month_end_dataset() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29AAAAA1111A1Z5",
+            gstin="29AAAAA1111A1ZS",
             number="INV002",
             date="2026-04-02",
             taxable="2000.00",
@@ -685,7 +685,7 @@ def test_real_world_month_end_dataset() -> None:
             sgst="180.00",
         ),
         invoice(
-            gstin="29BBBBB2222B1Z5",
+            gstin="29BBBBB2222B1ZD",
             number="INV003",
             date="2026-04-03",
             taxable="1500.00",
@@ -693,7 +693,7 @@ def test_real_world_month_end_dataset() -> None:
             sgst="135.00",
         ),
         invoice(
-            gstin="29CCCCC3333C1Z5",
+            gstin="29CCCCC3333C1ZY",
             number="INV004",
             date="2026-04-04",
             taxable="1800.00",
@@ -704,7 +704,7 @@ def test_real_world_month_end_dataset() -> None:
 
     purchase = [
         invoice(
-            gstin="29AAAAA1111A1Z5",
+            gstin="29AAAAA1111A1ZS",
             number="INV001",
             date="2026-04-01",
             taxable="1000.00",
@@ -712,7 +712,7 @@ def test_real_world_month_end_dataset() -> None:
             sgst="90.00",
         ),
         invoice(
-            gstin="29AAAAA1111A1Z5",
+            gstin="29AAAAA1111A1ZS",
             number="INV002",
             date="2026-04-02",
             taxable="2100.00",
@@ -720,7 +720,7 @@ def test_real_world_month_end_dataset() -> None:
             sgst="180.00",
         ),
         invoice(
-            gstin="29DDDDD4444D1Z5",
+            gstin="29DDDDD4444D1ZJ",
             number="INV005",
             date="2026-04-05",
             taxable="1200.00",
@@ -820,7 +820,7 @@ def test_large_monthly_dataset() -> None:
 
         supplier.append(
             invoice(
-                gstin="29ABCDE1234F1Z5",
+                gstin="29ABCDE1234F1ZW",
                 number=f"APR{i:04d}",
                 date="2026-04-20",
                 taxable="1000.00",
@@ -831,7 +831,7 @@ def test_large_monthly_dataset() -> None:
 
         purchase.append(
             invoice(
-                gstin="29ABCDE1234F1Z5",
+                gstin="29ABCDE1234F1ZW",
                 number=f"APR{i:04d}",
                 date="2026-04-20",
                 taxable="1000.00",
@@ -874,7 +874,7 @@ def test_large_duplicate_dataset() -> None:
 
         supplier.append(
             invoice(
-                gstin="29ABCDE1234F1Z5",
+                gstin="29ABCDE1234F1ZW",
                 number=f"DUP{i:03d}",
                 date="2026-04-25",
                 taxable="1000.00",
@@ -885,7 +885,7 @@ def test_large_duplicate_dataset() -> None:
 
         supplier.append(
             invoice(
-                gstin="29ABCDE1234F1Z5",
+                gstin="29ABCDE1234F1ZW",
                 number=f"DUP{i:03d}",
                 date="2026-04-25",
                 taxable="1000.00",
@@ -919,7 +919,7 @@ def test_pipeline_is_order_independent() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number=f"INV{i:03d}",
             date="2026-04-01",
             taxable="1000.00",
@@ -949,7 +949,7 @@ def test_pipeline_preserves_invoice_data() -> None:
 
     supplier = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="SAFE001",
             date="2026-04-01",
             taxable="1234.56",
@@ -960,7 +960,7 @@ def test_pipeline_preserves_invoice_data() -> None:
 
     purchase = [
         invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number="SAFE001",
             date="2026-04-01",
             taxable="1234.56",
@@ -1014,7 +1014,7 @@ def test_large_unique_dataset() -> None:
     for i in range(500):
 
         inv = invoice(
-            gstin="29ABCDE1234F1Z5",
+            gstin="29ABCDE1234F1ZW",
             number=f"LOAD{i:05d}",
             date="2026-04-01",
             taxable="1000.00",

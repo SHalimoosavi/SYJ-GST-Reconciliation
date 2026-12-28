@@ -57,6 +57,9 @@ class Invoice:
 
     total_amount: Decimal = Decimal("0.00")
 
+    # Explicit document kind; credit notes use negative signed amounts.
+    document_type: str = "INVOICE"
+
     # Metadata
 
     source: str = ""
@@ -68,6 +71,18 @@ class Invoice:
     reconciliation_status: str = ""
 
     remarks: str = ""
+
+    # GSTR-2B provenance; status is source data, never inferred.
+    ims_status: str = "Not supplied by source"
+
+    # GSTN itcavl: Y/N mapped to available/unavailable; source omission is explicit.
+    itc_availability: str = "not supplied by source"
+
+    original_invoice_number: str = ""
+
+    original_invoice_date: str = ""
+
+    amendment_table: str = ""
 
     def total_gst(self) -> Decimal:
         """
@@ -88,8 +103,9 @@ class Invoice:
         Returns the primary reconciliation key.
         """
 
+        prefix = "" if self.document_type == "INVOICE" else f"{self.document_type}|"
         return (
-            f"{self.gstin.strip().upper()}|"
+            prefix + f"{self.gstin.strip().upper()}|"
             f"{self.invoice_number.strip().upper()}"
         )
 
@@ -138,6 +154,11 @@ class Invoice:
             "cess": float(self.cess),
             "total_amount": float(self.total_amount),
             "source": self.source,
+            "ims_status": self.ims_status,
+            "itc_availability": self.itc_availability,
+            "original_invoice_number": self.original_invoice_number,
+            "original_invoice_date": self.original_invoice_date,
+            "amendment_table": self.amendment_table,
             "row_number": self.row_number,
             "status": self.reconciliation_status,
             "remarks": self.remarks,

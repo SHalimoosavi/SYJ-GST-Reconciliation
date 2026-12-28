@@ -115,146 +115,17 @@ def _append_error(
     )
 
 
-def _append_duplicate_summary(
-    worksheet: Worksheet,
-    context: ReportContext,
-) -> None:
-    """
-    Append duplicate detection summary.
-    """
-
-    _append_error(
-        worksheet,
-        "Supplier Duplicates",
-        (
-            f"{context.supplier_duplicates.duplicate_count} "
-            "duplicate group(s) detected."
-        ),
-    )
-
-    _append_error(
-        worksheet,
-        "Purchase Duplicates",
-        (
-            f"{context.purchase_duplicates.duplicate_count} "
-            "duplicate group(s) detected."
-        ),
-    )
-
-
-def _append_statistics_summary(
-    worksheet: Worksheet,
-    context: ReportContext,
-) -> None:
-    """
-    Append reconciliation statistics summary.
-    """
-
-    stats = context.statistics
-
-    _append_error(
-        worksheet,
-        "Matched Invoices",
-        str(stats.matched_total),
-    )
-
-    _append_error(
-        worksheet,
-        "Perfect Matches",
-        str(stats.perfect_matches),
-    )
-
-    _append_error(
-        worksheet,
-        "Mismatches",
-        str(stats.mismatches),
-    )
-
-    _append_error(
-        worksheet,
-        "Supplier Only",
-        str(stats.supplier_only),
-    )
-
-    _append_error(
-        worksheet,
-        "Purchase Only",
-        str(stats.purchase_only),
-    )
-
-
-def _append_reconciliation_summary(
-    worksheet: Worksheet,
-    context: ReportContext,
-) -> None:
-    """
-    Append reconciliation mismatch details.
-    """
-
-    if not context.reconciliation_results:
-
-        _append_error(
-            worksheet,
-            "Reconciliation",
-            "No reconciliation results available.",
-        )
-
-        return
-
-    mismatch_found = False
-
+def _build_errors_sheet(worksheet: Worksheet, context: ReportContext) -> None:
+    """Only actionable diagnostics; totals belong on Summary."""
+    for label, duplicates in (("Supplier", context.supplier_duplicates),
+                              ("Purchase", context.purchase_duplicates)):
+        for group in duplicates.duplicate_groups:
+            _append_error(worksheet, f"{label} duplicate", f"{group.key}: {group.count} invoices")
     for result in context.reconciliation_results:
-
-        if result.is_match:
-            continue
-
-        mismatch_found = True
-
-        _append_error(
-            worksheet,
-            result.supplier.invoice_number,
-            ", ".join(result.mismatches),
-        )
-
-    if not mismatch_found:
-
-        _append_error(
-            worksheet,
-            "Reconciliation",
-            "No invoice mismatches detected.",
-        )
-
-# ============================================================================
-# SHEET BUILDER
-# ============================================================================
-
-
-def _build_errors_sheet(
-    worksheet: Worksheet,
-    context: ReportContext,
-) -> None:
-    """
-    Populate the diagnostics worksheet.
-    """
-
-    _append_statistics_summary(
-        worksheet,
-        context,
-    )
-
-    _append_duplicate_summary(
-        worksheet,
-        context,
-    )
-
-    _append_reconciliation_summary(
-        worksheet,
-        context,
-    )
-
-    autosize_and_finalize(
-        worksheet,
-    )
+        if not result.is_match:
+            _append_error(worksheet, "Invoice mismatch",
+                          f"{result.supplier.invoice_number}: {', '.join(result.mismatches)}")
+    autosize_and_finalize(worksheet)
 
 
 # ============================================================================

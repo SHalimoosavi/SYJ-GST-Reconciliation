@@ -58,6 +58,8 @@ def safe_decimal(value: object) -> Decimal:
         return Decimal("0.00")
 
     if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValidationError("Non-finite monetary value")
         return value
 
     text = str(value).strip()
@@ -70,7 +72,10 @@ def safe_decimal(value: object) -> Decimal:
     text = text.replace("₹", "")
 
     try:
-        return Decimal(text)
+        amount = Decimal(text)
+        if not amount.is_finite():
+            raise ValidationError("Non-finite monetary value")
+        return amount
     except (InvalidOperation, ValueError) as exc:
         raise ValidationError(
             f"Invalid monetary value: {value}"

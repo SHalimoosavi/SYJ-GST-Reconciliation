@@ -59,6 +59,7 @@ def test_pipeline_runs_successfully() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert isinstance(
@@ -77,6 +78,7 @@ def test_pipeline_returns_pipeline_result() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert isinstance(
@@ -93,6 +95,7 @@ def test_default_report_created() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert result.report_path == DEFAULT_REPORT
@@ -108,6 +111,7 @@ def test_custom_report_created() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
         output_file=CUSTOM_REPORT,
     )
 
@@ -128,6 +132,7 @@ def test_pipeline_statistics() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     stats = result.statistics
@@ -164,6 +169,7 @@ def test_pipeline_match_counts() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     matches = result.matches
@@ -183,6 +189,7 @@ def test_pipeline_reconciliation_results() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert len(
@@ -213,6 +220,7 @@ def test_pipeline_duplicate_results() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     supplier = result.supplier_duplicates
@@ -249,6 +257,7 @@ def test_pipeline_result_contains_objects() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert result.statistics is not None
@@ -276,6 +285,7 @@ def test_generated_workbook_can_be_opened() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     workbook = load_workbook(
@@ -297,6 +307,7 @@ def test_expected_report_sheets_exist() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     workbook = load_workbook(
@@ -334,6 +345,7 @@ def test_default_output_path() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert result.report_path == DEFAULT_REPORT
@@ -349,6 +361,7 @@ def test_custom_output_path() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
         output_file=CUSTOM_REPORT,
     )
 
@@ -369,6 +382,7 @@ def test_nested_output_directory_created() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
         output_file=output,
     )
 
@@ -390,11 +404,13 @@ def test_pipeline_can_run_multiple_times() -> None:
     first = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     second = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert first.report_path.exists()
@@ -410,12 +426,14 @@ def test_pipeline_overwrites_existing_report() -> None:
     first = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
         output_file=CUSTOM_REPORT,
     )
 
     second = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
         output_file=CUSTOM_REPORT,
     )
 
@@ -436,6 +454,7 @@ def test_pipeline_result_objects_are_populated() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     assert result.statistics is not None
@@ -459,6 +478,7 @@ def test_matched_invoice_numbers() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     supplier, purchase = (
@@ -478,6 +498,7 @@ def test_supplier_only_invoice() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     invoice = result.matches.supplier_only[0]
@@ -493,6 +514,7 @@ def test_purchase_only_invoice() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     invoice = result.matches.purchase_only[0]
@@ -508,6 +530,7 @@ def test_pipeline_result_string_representation() -> None:
     result = run_reconciliation(
         SUPPLIER_FILE,
         PURCHASE_FILE,
+    overwrite=True,
     )
 
     text = str(result)

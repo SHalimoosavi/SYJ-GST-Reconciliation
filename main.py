@@ -69,6 +69,10 @@ def compare(
         "-o",
         help="Output report path",
     ),
+    overwrite: bool = typer.Option(False, "--overwrite", help="Replace an existing report"),
+    gstr2b_excel: bool = typer.Option(False, "--gstr2b-excel", help="Treat supplier workbook as a GSTR-2B multi-sheet export"),
+    recipient_gstin: str | None = typer.Option(None, "--recipient-gstin", help="Expected recipient GSTIN for GSTR-2B JSON validation"),
+    period: str | None = typer.Option(None, "--period", help="Expected GSTR-2B tax period in MMYYYY format"),
 ) -> None:
     """
     Compare supplier and purchase GST invoices.
@@ -104,6 +108,10 @@ def compare(
             supplier_file=supplier,
             purchase_file=purchase,
             output_file=output,
+            overwrite=overwrite,
+            supplier_format="gstr2b" if gstr2b_excel else "auto",
+            recipient_gstin=recipient_gstin,
+            period=period,
         )
 
     except Exception as exc:
@@ -135,13 +143,22 @@ def compare(
                     f"Mismatches        : {stats.mismatches}",
                     f"Supplier Only     : {stats.supplier_only}",
                     f"Purchase Only     : {stats.purchase_only}",
-                    f"Match %           : {stats.match_percentage}",
+                    f"Pair accuracy %   : {stats.match_percentage}",
+                    f"Supplier coverage : {stats.supplier_match_rate}%",
+                    f"Purchase coverage : {stats.purchase_match_rate}%",
                 ]
             ),
             title="Summary",
             border_style="green",
         )
     )
+
+    if stats.estimated_itc_at_risk is not None:
+        console.print(f"Estimated ITC at risk (reconciliation estimate): ₹{stats.estimated_itc_at_risk:,.2f}")
+        if stats.unavailable_itc is not None:
+            console.print(f"Unavailable ITC (source marked unavailable): ₹{stats.unavailable_itc:,.2f}")
+        if stats.credit_note_exposure is not None:
+            console.print(f"Credit note exposure (reported separately): ₹{stats.credit_note_exposure:,.2f}")
 
     console.print()
 

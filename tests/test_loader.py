@@ -75,7 +75,7 @@ def _create_valid_workbook(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV001",
             "2026-04-01",
             1000,
@@ -122,7 +122,7 @@ def test_load_valid_workbook(
 
     assert invoice.invoice_number == "INV001"
 
-    assert invoice.gstin == "29ABCDE1234F1Z5"
+    assert invoice.gstin == "29ABCDE1234F1ZW"
 
     assert invoice.total_amount == 1180
 
@@ -154,7 +154,7 @@ def test_load_with_header_aliases(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV002",
             "2026-04-02",
             2000,
@@ -262,7 +262,7 @@ def test_missing_required_headers(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV001",
             "2026-04-01",
         ]
@@ -309,7 +309,7 @@ def test_blank_rows_are_skipped(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV001",
             "2026-04-01",
             1000,
@@ -449,7 +449,7 @@ def test_multiple_invoices_load_successfully(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV001",
             "2026-04-01",
             1000,
@@ -463,7 +463,7 @@ def test_multiple_invoices_load_successfully(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV002",
             "2026-04-02",
             2000,
@@ -522,7 +522,7 @@ def test_load_specific_worksheet(
 
     worksheet.append(
         [
-            "29ABCDE1234F1Z5",
+            "29ABCDE1234F1ZW",
             "INV100",
             "2026-04-01",
             1000,

@@ -26,7 +26,7 @@ APP_NAME = "SYJ GST Invoice Reconciliation Tool"
 
 APP_SHORT_NAME = "SYJ GST"
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 AUTHOR = "SYJ Open Source"
 
