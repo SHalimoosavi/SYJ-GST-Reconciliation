@@ -24,6 +24,14 @@ from dataclasses import dataclass, field
 from models.invoice import Invoice
 
 
+@dataclass(frozen=True, slots=True)
+class RejectedRow:
+    file: str
+    worksheet: str
+    row: int
+    reason: str
+
+
 @dataclass(slots=True)
 class LoadResult:
     """
@@ -31,6 +39,8 @@ class LoadResult:
     """
 
     invoices: list[Invoice] = field(default_factory=list)
+
+    rejected_rows: list[RejectedRow] = field(default_factory=list)
 
     worksheet_name: str = ""
 
