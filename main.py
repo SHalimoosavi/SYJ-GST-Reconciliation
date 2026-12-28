@@ -146,13 +146,15 @@ def compare(
                     f"Pair accuracy %   : {stats.match_percentage}",
                     f"Supplier coverage : {stats.supplier_match_rate}%",
                     f"Purchase coverage : {stats.purchase_match_rate}%",
-                    f"Estimated ITC at risk : ₹{stats.estimated_itc_at_risk:,.2f}",
                 ]
             ),
             title="Summary",
             border_style="green",
         )
     )
+
+    if stats.estimated_itc_at_risk is not None:
+        console.print(f"Estimated ITC at risk (reconciliation estimate): ₹{stats.estimated_itc_at_risk:,.2f}")
 
     console.print()
 
