@@ -42,6 +42,9 @@ jobs:
         run: |
           find . -name "*.py" -print0 | xargs -0 -n1 python -m py_compile
 
+      - name: Generate checksum-valid synthetic fixtures
+        run: python samples/create_samples.py
+
       - name: Run Test Suite
         run: |
           pytest -v
