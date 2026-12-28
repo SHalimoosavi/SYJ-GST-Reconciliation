@@ -45,6 +45,12 @@ HEADERS = [
     "IGST",
     "CESS",
     "Total Amount",
+    "Source",
+    "IMS Status",
+    "ITC Availability",
+    "Amendment Table",
+    "Original Invoice Number",
+    "Original Invoice Date",
 ]
 
 
@@ -145,6 +151,12 @@ def _append_invoice(
             invoice.igst,
             invoice.cess,
             invoice.total_amount,
+            invoice.source,
+            invoice.ims_status,
+            invoice.itc_availability,
+            invoice.amendment_table,
+            invoice.original_invoice_number,
+            invoice.original_invoice_date,
         ],
     )
 
