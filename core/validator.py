@@ -56,7 +56,7 @@ def _validate_taxable_value(
     Validate taxable value.
     """
 
-    if invoice.taxable_value < Decimal("0.00"):
+    if invoice.document_type != "CREDIT_NOTE" and invoice.taxable_value < Decimal("0.00"):
         raise ValidationError(
             "Negative taxable value."
         )
@@ -69,7 +69,7 @@ def _validate_total(
     Validate invoice total.
     """
 
-    if invoice.total_amount < Decimal("0.00"):
+    if invoice.document_type != "CREDIT_NOTE" and invoice.total_amount < Decimal("0.00"):
         raise ValidationError(
             "Negative invoice total."
         )
