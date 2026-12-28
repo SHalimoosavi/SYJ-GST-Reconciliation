@@ -22,6 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from models.invoice import Invoice
+from core.exceptions import DuplicateInvoiceError
 
 
 @dataclass(slots=True)
@@ -64,9 +65,10 @@ def _build_lookup(
 
     for invoice in invoices:
 
-        lookup[
-            _invoice_key(invoice)
-        ] = invoice
+        key = _invoice_key(invoice)
+        if key in lookup:
+            raise DuplicateInvoiceError(f"Duplicate invoice key: {key}")
+        lookup[key] = invoice
 
     return lookup
 
