@@ -33,6 +33,7 @@ from core.matcher import (
 )
 from core.reconciler import reconcile
 from core.validator import validate_invoices
+from models.load_result import RejectedRow
 from models.duplicate_result import DuplicateResult
 from models.reconciliation_result import ReconciliationResult
 
@@ -56,6 +57,8 @@ class PipelineResult:
     supplier_duplicates: DuplicateResult
 
     purchase_duplicates: DuplicateResult
+
+    rejected_rows: list[RejectedRow]
 
 
 def run_reconciliation(
@@ -163,6 +166,7 @@ def run_reconciliation(
         reconciliation_results=reconciliation_results,
         supplier_duplicates=supplier_duplicates,
         purchase_duplicates=purchase_duplicates,
+        rejected_rows=supplier_result.rejected_rows + purchase_result.rejected_rows,
     )
 
 __all__ = [
