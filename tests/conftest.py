@@ -62,7 +62,7 @@ def supplier_invoice() -> Invoice:
     """
 
     return Invoice(
-        gstin="29ABCDE1234F1Z5",
+        gstin="29ABCDE1234F1ZW",
         invoice_number="INV001",
         invoice_date="2026-04-01",
         taxable_value=1000,
@@ -85,7 +85,7 @@ def purchase_invoice() -> Invoice:
     """
 
     return Invoice(
-        gstin="29ABCDE1234F1Z5",
+        gstin="29ABCDE1234F1ZW",
         invoice_number="INV001",
         invoice_date="2026-04-01",
         taxable_value=1000,
@@ -104,7 +104,7 @@ def mismatched_invoice() -> Invoice:
     """
 
     return Invoice(
-        gstin="29ABCDE1234F1Z5",
+        gstin="29ABCDE1234F1ZW",
         invoice_number="INV001",
         invoice_date="2026-04-01",
         taxable_value=1050,
@@ -211,7 +211,7 @@ def sample_gstin() -> str:
     Standard GSTIN used across tests.
     """
 
-    return "29ABCDE1234F1Z5"
+    return "29ABCDE1234F1ZW"
 
 
 @pytest.fixture(scope="session")
