@@ -57,6 +57,9 @@ class Invoice:
 
     total_amount: Decimal = Decimal("0.00")
 
+    # Explicit document kind; credit notes use negative signed amounts.
+    document_type: str = "INVOICE"
+
     # Metadata
 
     source: str = ""
@@ -88,8 +91,9 @@ class Invoice:
         Returns the primary reconciliation key.
         """
 
+        prefix = "" if self.document_type == "INVOICE" else f"{self.document_type}|"
         return (
-            f"{self.gstin.strip().upper()}|"
+            prefix + f"{self.gstin.strip().upper()}|"
             f"{self.invoice_number.strip().upper()}"
         )
 
