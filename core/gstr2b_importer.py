@@ -214,7 +214,6 @@ def load_gstr2b_json(path: str | Path, *, expected_recipient_gstin: str | None =
             )]
     if not result.invoices:
         raise ValueError("No supported GSTR-2B documents were imported.")
-    book.close()
     return result, metadata
 
 
@@ -313,4 +312,5 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
             and item.document_type == amendment.document_type
             and item.invoice_number.upper() == amendment.original_invoice_number.upper()
         )]
+    book.close()
     return result, metadata
