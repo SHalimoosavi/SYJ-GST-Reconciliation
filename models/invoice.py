@@ -72,6 +72,15 @@ class Invoice:
 
     remarks: str = ""
 
+    # GSTR-2B provenance; status is source data, never inferred.
+    ims_status: str = "Not supplied by source"
+
+    original_invoice_number: str = ""
+
+    original_invoice_date: str = ""
+
+    amendment_table: str = ""
+
     def total_gst(self) -> Decimal:
         """
         Returns the total GST amount.
