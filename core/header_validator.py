@@ -41,6 +41,7 @@ REQUIRED_COLUMNS = {
 # ============================================================================
 
 HEADER_ALIASES = {
+    "document_type": ["document type", "doc type"],
     "gstin": [
         "gstin",
         "gst no",
