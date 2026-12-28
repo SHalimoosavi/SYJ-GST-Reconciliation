@@ -23,7 +23,6 @@ from __future__ import annotations
 import re
 from datetime import date, datetime
 
-from dateutil.parser import ParserError, parse
 
 from core.exceptions import ValidationError
 
@@ -76,22 +75,13 @@ def parse_invoice_date(value: object) -> date:
                 f"Invalid ISO invoice date: {text}"
             ) from exc
 
-    # ------------------------------------------------------------------
-    # Indian/Common Formats
-    # ------------------------------------------------------------------
-
-    try:
-        return parse(
-            text,
-            dayfirst=True,
-            yearfirst=False,
-            fuzzy=False,
-        ).date()
-
-    except (ParserError, ValueError) as exc:
-        raise ValidationError(
-            f"Invalid invoice date: {text}"
-        ) from exc
+    # Explicit Indian day/month/year; never infer a US month-first date.
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            return datetime.strptime(text, fmt).date()
+        except ValueError:
+            pass
+    raise ValidationError(f"Unsupported invoice date (use YYYY-MM-DD or DD/MM/YYYY): {text}")
 
 
 def normalize_date(value: object) -> str:
