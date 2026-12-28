@@ -42,6 +42,22 @@ with tempfile.TemporaryDirectory() as tmp:
     }
     gstr_json = tmp_path / "gstr2b.json"
     gstr_json.write_text(json.dumps(payload), encoding="utf-8")
+
+    # Synthetic multi-sheet GSTR-2B Excel export for the browser file path.
+    gstr_excel = tmp_path / "gstr2b.xlsx"
+    excel_book = Workbook()
+    summary_ws = excel_book.active
+    summary_ws.title = "Summary"
+    summary_ws.append(["GSTIN of Recipient", "29ABCDE1234F1ZW"])
+    summary_ws.append(["Return Period", "042026"])
+    b2b_ws = excel_book.create_sheet("B2B")
+    b2b_ws.append(["GSTIN of supplier", "Invoice number", "Invoice date", "Taxable value",
+                    "Central tax", "State/UT tax", "Integrated tax", "Cess", "Invoice value",
+                    "IMS Status", "ITC Availability", "Original invoice number", "Original invoice date"])
+    b2b_ws.append(["27AAPFU0939F1ZV", "G2B-XLSX-1", "01/04/2026", 100, 9, 9, 0, 0, 118,
+                   "Accepted", "available", "", ""])
+    excel_book.save(gstr_excel)
+    excel_book.close()
     purchase = tmp_path / "purchase.xlsx"
     wb = Workbook()
     ws = wb.active
@@ -92,6 +108,35 @@ with tempfile.TemporaryDirectory() as tmp:
             risk = gstr_page.locator('[data-metric="Estimated ITC at risk (reconciliation estimate)"] strong').inner_text()
             assert "9.00" in risk, risk
             gstr_page.close()
+
+            # Exercise the browser's explicit GSTR-2B Excel selector and importer.
+            excel_page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+            excel_page.goto(f"http://127.0.0.1:{server.server_port}/")
+            excel_page.set_input_files("#supplier", str(gstr_excel))
+            excel_page.set_input_files("#purchase", str(purchase))
+            excel_page.locator("#gstr2bExcel").check()
+            excel_page.fill("#recipient", "29ABCDE1234F1ZW")
+            excel_page.fill("#period", "042026")
+            excel_page.click("#compare")
+            excel_page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
+            assert excel_page.locator("#status").inner_text().startswith("Completed"), excel_page.locator("#status").inner_text()
+            assert excel_page.locator('[data-metric="Supplier only"] strong').inner_text() == "1"
+            with excel_page.expect_download() as excel_download:
+                excel_page.click("#download")
+            excel_report = tmp_path / "gstr2b-excel-report.xlsx"
+            excel_download.value.save_as(excel_report)
+            exported = load_workbook(excel_report, read_only=True)
+            try:
+                reconciliation_headers = [cell.value for cell in exported["Reconciliation"][2]]
+                unmatched_headers = [cell.value for cell in exported["Supplier Only"][2]]
+                assert "Supplier IMS Status" in reconciliation_headers
+                assert "Supplier ITC Availability" in reconciliation_headers
+                assert "Original Invoice Number" in reconciliation_headers
+                assert "IMS Status" in unmatched_headers
+                assert "ITC Availability" in unmatched_headers
+            finally:
+                exported.close()
+            excel_page.close()
 
             mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
             mobile.goto(f"http://127.0.0.1:{server.server_port}/")
