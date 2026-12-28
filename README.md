@@ -4,7 +4,7 @@ An offline Python reconciliation tool in active development for comparing suppli
 
 ## Install and test
 
-Python 3.11 or later is required.
+Python 3.11 is the supported version.
 
 ```bash
 python -m pip install -r requirements.txt -r requirements-dev.txt
@@ -25,7 +25,9 @@ Matching uses GSTIN, invoice number and document type. Duplicate groups are excl
 
 ## Limitations
 
-Native GSTR-2B Excel/JSON, IMS, amendments and ITC eligibility workflows remain future work. No real GSTN files have been tested. Benchmark tooling exists but production capacity is not established. Match percentage describes matched pairs, not overall reconciliation completeness.
+Native GSTR-2B Excel/JSON, IMS, amendments and ITC eligibility workflows remain future work; the synthetic JSON adapter is not a GSTN-certified importer. No real GSTN files have been tested. Benchmark tooling exists but production capacity is not established. Match percentage describes matched pairs, not overall reconciliation completeness. A generated report includes timestamps and is not byte-for-byte deterministic.
+
+Reports are never overwritten by default. Use `--overwrite` only when replacement is intended.
 
 ## License
 
