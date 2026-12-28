@@ -125,7 +125,7 @@ class HeaderValidationResult:
 
     @property
     def is_valid(self) -> bool:
-        return not self.missing_columns and not self.duplicate_columns
+        return not self.missing_columns
 
 # ============================================================================
 # NORMALIZATION
