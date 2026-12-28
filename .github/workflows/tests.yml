@@ -71,3 +71,10 @@ jobs:
           name: synthetic-reconciliation-report
           path: sample-report.xlsx
           if-no-files-found: error
+
+      - name: Upload browser dashboard preview (not deployed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyodide-dashboard-preview
+          path: dashboard/
+          if-no-files-found: error
