@@ -39,7 +39,7 @@ from core.header_validator import (
 from core.logger import logger
 
 from models.invoice import Invoice
-from models.load_result import LoadResult
+from models.load_result import LoadResult, RejectedRow
 
 from utils.files import ensure_readable
 from utils.gst import ensure_valid_gstin
@@ -218,6 +218,7 @@ def _create_invoice(
 def _load_rows(
     worksheet: Worksheet,
     header_map: dict[str, int],
+    source: str = "",
 ) -> LoadResult:
     """
     Load worksheet rows into Invoice objects.
@@ -261,9 +262,9 @@ def _load_rows(
                 header_map,
             )
 
-            result.invoices.append(
-                invoice,
-            )
+            invoice.source = source
+            invoice.row_number = row_number
+            result.invoices.append(invoice)
 
             result.loaded_rows += 1
 
@@ -276,6 +277,7 @@ def _load_rows(
             )
 
             result.skipped_rows += 1
+            result.rejected_rows.append(RejectedRow(source, worksheet.title, row_number, str(exc)))
 
     return result
 
@@ -331,6 +333,7 @@ def load_workbook(
         result = _load_rows(
             worksheet,
             header_map,
+            str(path),
         )
 
         logger.info(
