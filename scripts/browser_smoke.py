@@ -8,6 +8,7 @@ import sys
 import tempfile
 import threading
 from openpyxl import Workbook, load_workbook
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -79,16 +80,26 @@ with tempfile.TemporaryDirectory() as tmp:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
             page.goto(f"http://127.0.0.1:{server.server_port}/")
+            demo_frames = []
+            frame_before = tmp_path / "demo-before.png"
+            page.screenshot(path=str(frame_before), full_page=True)
+            demo_frames.append(frame_before)
             page.click("#sample")
             page.wait_for_function("document.querySelector('#status').textContent.startsWith('Completed') || document.querySelector('#status').textContent.startsWith('Import or reconciliation failed')", timeout=180000)
             assert page.locator("#status").inner_text().startswith("Completed"), page.locator("#status").inner_text()
             for label, key in mapping.items():
                 assert int(page.locator(f'[data-metric="{label}"] strong').inner_text()) == summary[key]
             page.screenshot(path=str(root / "browser-smoke-desktop.png"), full_page=True)
+            frame_results = tmp_path / "demo-results.png"
+            page.screenshot(path=str(frame_results), full_page=True)
+            demo_frames.append(frame_results)
             with page.expect_download() as download:
                 page.click("#download")
             downloaded = tmp_path / "browser.xlsx"
             download.value.save_as(downloaded)
+            frame_export = tmp_path / "demo-export.png"
+            page.screenshot(path=str(frame_export), full_page=True)
+            demo_frames.append(frame_export)
             wb = load_workbook(downloaded, read_only=True)
             assert "Dashboard" in wb.sheetnames
             wb.close()
@@ -152,6 +163,12 @@ with tempfile.TemporaryDirectory() as tmp:
             chart_font = mobile.locator("#chart text").first.evaluate("(node) => parseFloat(getComputedStyle(node).fontSize)")
             assert chart_font >= 16, chart_font
             mobile.screenshot(path=str(root / "browser-smoke-mobile.png"), full_page=True)
+            gif_frames = [Image.open(path).convert("RGB") for path in demo_frames]
+            gif_frames[0].save(root / "browser-smoke-demo.gif", save_all=True,
+                               append_images=gif_frames[1:], duration=[900, 1400, 1100],
+                               loop=0, optimize=True)
+            for frame in gif_frames:
+                frame.close()
             browser.close()
     finally:
         server.shutdown()

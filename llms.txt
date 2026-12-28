@@ -1,0 +1,25 @@
+# SYJ GST Invoice Reconciliation
+
+> A browser-first preview from SAYANJALI NEXUS PRIVATE LIMITED for comparing supplier and purchase Excel workbooks.
+
+## Start here
+- Landing page: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/
+- How it works: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/how-it-works.html
+- FAQ: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/faq.html
+- Privacy: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/privacy.html
+- Contact and CA pilot: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/contact.html
+- Browser dashboard: https://shalimoosavi.github.io/SYJ-GST-Reconciliation/dashboard/
+- Source repository: https://github.com/SHalimoosavi/SYJ-GST-Reconciliation
+
+## Capabilities and limitations
+- The tested core is supplier-versus-purchase Excel reconciliation in the browser, including synthetic sample data and a downloadable Excel report.
+- GSTR-2B Excel/JSON import is beta and unverified with real GSTN files.
+- The ITC estimate is beta, unverified with real files, and is a reconciliation indicator rather than statutory eligibility advice.
+- The preview is not production-ready, not a GSTN product, and does not connect to the GST portal.
+- Do not submit real client data or confidential taxpayer records.
+- Workbook bytes are processed in browser memory. The browser downloads Pyodide from jsDelivr, openpyxl from the Python package index, and the application engine bundle from the dashboard host. See the privacy page.
+
+## Organisation
+SAYANJALI NEXUS PRIVATE LIMITED
+
+No prices, customer counts, testimonials, certifications, or performance guarantees are published.
