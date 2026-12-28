@@ -18,6 +18,9 @@ def test_user_strings_are_text_in_every_report_sheet(tmp_path):
         ws.append(HEADERS)
         for row in rows:
             ws.append(row)
+        if path == supplier:
+            # Preserve an adversarial literal string in the source workbook.
+            ws["B3"].data_type = "s"
         wb.save(path)
         wb.close()
 
