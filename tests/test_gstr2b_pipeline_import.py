@@ -45,3 +45,35 @@ def test_gstr2b_json_fails_closed_on_unmapped_tables(tmp_path):
     path.write_text(json.dumps(payload))
     with pytest.raises(ValueError, match="Unsupported non-empty"):
         load_gstr2b_json(path)
+
+
+
+def test_itc_risk_is_nonnegative_and_discloses_unavailable_and_credit_notes(tmp_path):
+    from openpyxl import Workbook
+    from core.pipeline import run_reconciliation
+
+    payload = {
+        "gstin": "29ABCDE1234F1ZW", "rtnprd": "042026",
+        "data": {"docdata": {"b2b": [{"ctin": "27AAPFU0939F1ZV", "inv": [
+            {"inum": "UNAVAILABLE", "dt": "01-04-2026", "val": 118, "itcavl": "N",
+             "itms": [{"itm_det": {"txval": 100, "igst": 0, "cgst": 9, "sgst": 9, "cess": 0}}]}
+        ]}], "cdnr": [{"ctin": "27AAPFU0939F1ZV", "nt": [
+            {"nt_num": "CN-1", "nt_dt": "02-04-2026", "ntty": "C", "val": 118, "itcavl": "Y",
+             "itms": [{"itm_det": {"txval": 100, "igst": 0, "cgst": 9, "sgst": 9, "cess": 0}}]}
+        ]}]}}
+    }
+    supplier = tmp_path / "gstr2b.json"
+    supplier.write_text(json.dumps(payload))
+    purchase = tmp_path / "purchase.xlsx"
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.append(["GSTIN", "Invoice No", "Invoice Date", "Taxable Value", "CGST", "SGST", "IGST", "CESS", "Total Amount"])
+    sheet.append(["27AAPFU0939F1ZV", "PUR-1", "03/04/2026", 50, 4.5, 4.5, 0, 0, 59])
+    workbook.save(purchase)
+    workbook.close()
+
+    result = run_reconciliation(supplier, purchase, tmp_path / "report.xlsx", overwrite=True)
+    assert result.statistics.estimated_itc_at_risk == 0
+    assert result.statistics.estimated_itc_at_risk >= 0
+    assert result.statistics.unavailable_itc == 18
+    assert result.statistics.credit_note_exposure == 18
