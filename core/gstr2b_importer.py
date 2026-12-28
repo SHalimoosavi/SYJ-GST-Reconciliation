@@ -230,7 +230,7 @@ _EXCEL_ALIASES = {
     "total amount": "total_amount", "ims status": "ims_status",
     "status": "ims_status", "original invoice number": "original_invoice_number",
     "original invoice date": "original_invoice_date", "document type": "document_type",
-    "itc availability": "itc_availability",
+    "itc availability": "itc_availability", "itcavl": "itc_availability",
 }
 
 
@@ -262,6 +262,10 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                     if missing:
                         raise ValueError("required fields missing: " + ", ".join(missing))
                     kind = str(get("document_type", "INVOICE") or "INVOICE").upper()
+                    raw_itc = str(get("itc_availability", "") or "").strip().upper()
+                    itc_availability = {"Y": "available", "N": "unavailable"}.get(
+                        raw_itc, raw_itc.lower() or "not supplied by source"
+                    )
                     invoice = Invoice(
                         gstin=ensure_valid_gstin(get("gstin")),
                         invoice_number=str(get("invoice_number")).strip(),
@@ -275,7 +279,7 @@ def load_gstr2b_excel(path: str | Path, *, expected_recipient_gstin: str | None 
                         document_type=kind,
                         source=f"GSTR-2B:{ws.title}",
                         ims_status=str(get("ims_status", "Not supplied by source") or "Not supplied by source"),
-                        itc_availability=str(get("itc_availability", "not supplied by source") or "not supplied by source").lower(),
+                        itc_availability=itc_availability,
                         original_invoice_number=str(get("original_invoice_number", "") or ""),
                         original_invoice_date=str(get("original_invoice_date", "") or ""),
                         amendment_table=ws.title if "amend" in ws.title.lower() else "",
